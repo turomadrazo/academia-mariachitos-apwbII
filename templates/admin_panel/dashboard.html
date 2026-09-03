@@ -1,0 +1,58 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}
+Dashboard - Academia Mariachitos
+{% endblock %}
+
+{% block page_title %}
+Inicio
+{% endblock %}
+
+{% block page_description %}
+Resumen general de tu escuela.
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard-cards">
+
+    <div class="dashboard-card">
+        <span>Profesores</span>
+        <strong>{{ total_profesores }}</strong>
+        <p>Registrados</p>
+    </div>
+
+    <div class="dashboard-card">
+        <span>Alumnos</span>
+        <strong>{{ total_alumnos }}</strong>
+        <p>Registrados</p>
+    </div>
+
+    <div class="dashboard-card">
+        <span>Grupos</span>
+        <strong>{{ total_grupos }}</strong>
+        <p>Activos</p>
+    </div>
+
+    <div class="dashboard-card">
+        <span>Niveles</span>
+        <strong>{{ total_niveles }}</strong>
+        <p>Disponibles</p>
+    </div>
+
+</div>
+
+
+<div class="dashboard-panel">
+
+    <h2>Bienvenido, Laura</h2>
+
+    <p>
+        Desde este panel puedes administrar profesores, alumnos,
+        grupos y revisar el avance general de Academia Mariachitos.
+    </p>
+
+</div>
+
+{% endblock %}

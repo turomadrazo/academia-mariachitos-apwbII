@@ -1,0 +1,1119 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {{ recurso.titulo }} | Academia Mariachitos
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #fff7d8;
+            color: #25304a;
+        }
+
+
+        /* ==================================================
+           PÁGINA
+        ================================================== */
+
+        .juego-pagina {
+            min-height: 100vh;
+            padding: 28px;
+        }
+
+
+        .juego-contenedor {
+            width: min(900px, 100%);
+            margin: 0 auto;
+        }
+
+
+        /* ==================================================
+           ENCABEZADO
+        ================================================== */
+
+        .juego-superior {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+
+        .juego-volver {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+
+            border-radius: 16px;
+
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-decoration: none;
+
+            color: #25304a;
+
+            font-size: 24px;
+            font-weight: 900;
+
+            box-shadow:
+                0 4px 14px
+                rgba(0, 0, 0, 0.08);
+        }
+
+
+        .juego-titulo h1 {
+            font-size: 32px;
+            color: #313b57;
+        }
+
+
+        .juego-titulo p {
+            margin-top: 3px;
+            color: #777;
+            font-weight: 600;
+        }
+
+
+        /* ==================================================
+           TARJETA
+        ================================================== */
+
+        .juego-card {
+            min-height: 520px;
+
+            background: white;
+
+            border-radius: 30px;
+
+            padding: 35px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* ==================================================
+           PROGRESO
+        ================================================== */
+
+        .juego-progreso {
+            width: 100%;
+            max-width: 520px;
+            margin-bottom: 25px;
+        }
+
+
+        .juego-progreso-texto {
+            margin-bottom: 8px;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            color: #667085;
+        }
+
+
+        .juego-barra {
+            width: 100%;
+            height: 13px;
+
+            overflow: hidden;
+
+            background: #ececf0;
+
+            border-radius: 20px;
+        }
+
+
+        .juego-barra-activa {
+            width: 0;
+            height: 100%;
+
+            background: #78bf55;
+
+            border-radius: 20px;
+
+            transition: width 0.35s ease;
+        }
+
+
+        /* ==================================================
+           ESCENA
+        ================================================== */
+
+        .juego-objeto {
+            width: 190px;
+            height: 190px;
+
+            margin-bottom: 20px;
+
+            border-radius: 32px;
+
+            background: #fff2b8;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 100px;
+        }
+
+
+        .juego-pregunta {
+            margin-bottom: 26px;
+        }
+
+
+        .juego-pregunta span {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #7a7f8c;
+
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+
+        .juego-pregunta h2 {
+            font-size: clamp(
+                28px,
+                5vw,
+                42px
+            );
+
+            color: #25304a;
+        }
+
+
+        /* ==================================================
+           RESPUESTAS
+        ================================================== */
+
+        .juego-respuestas {
+            width: 100%;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 250px));
+
+            justify-content: center;
+
+            gap: 18px;
+        }
+
+
+        .juego-respuesta {
+            min-height: 92px;
+
+            border: none;
+
+            border-radius: 24px;
+
+            color: white;
+
+            font-size: 24px;
+            font-weight: 900;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.15s ease,
+                opacity 0.15s ease;
+        }
+
+
+        .juego-respuesta:hover {
+            transform: translateY(-3px);
+        }
+
+
+        .respuesta-suena {
+            background: #55acd7;
+        }
+
+
+        .respuesta-silencio {
+            background: #8754c7;
+        }
+
+
+        .respuesta-fuerte {
+            background: #ef6b46;
+        }
+
+
+        .respuesta-suave {
+            background: #55acd7;
+        }
+
+
+        /* ==================================================
+           FEEDBACK
+        ================================================== */
+
+        .juego-feedback {
+            min-height: 55px;
+
+            margin-top: 22px;
+
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+
+        .juego-feedback.correcto {
+            color: #55a43d;
+        }
+
+
+        .juego-feedback.error {
+            color: #e15a42;
+        }
+
+
+        /* ==================================================
+           FINAL
+        ================================================== */
+
+        .juego-final {
+            display: none;
+
+            flex-direction: column;
+            align-items: center;
+
+            gap: 18px;
+        }
+
+
+        .juego-final.visible {
+            display: flex;
+        }
+
+
+        .juego-final-estrella {
+            font-size: 100px;
+            color: #f1b51d;
+        }
+
+
+        .juego-final h2 {
+            font-size: 38px;
+            color: #313b57;
+        }
+
+
+        .juego-final p {
+            font-size: 20px;
+            color: #667085;
+        }
+
+
+        /* ==================================================
+           RESPONSIVE
+        ================================================== */
+
+        @media (max-width: 600px) {
+
+            .juego-pagina {
+                padding: 18px;
+            }
+
+
+            .juego-card {
+                padding: 24px 16px;
+            }
+
+
+            .juego-objeto {
+                width: 150px;
+                height: 150px;
+
+                font-size: 78px;
+            }
+
+
+            .juego-respuestas {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="juego-pagina">
+
+
+        <div class="juego-contenedor">
+
+
+            <!-- ==========================================
+                 ENCABEZADO
+            =========================================== -->
+
+            <div class="juego-superior">
+
+
+                <a
+                    href="{% url 'acamari' %}"
+                    class="juego-volver"
+                >
+                    ←
+                </a>
+
+
+                <div class="juego-titulo">
+
+
+                    {% if recurso.orden == 3 %}
+
+                        <h1>
+                            ¿Suena o no suena?
+                        </h1>
+
+                    {% else %}
+
+                        <h1>
+                            ¿Fuerte o suave?
+                        </h1>
+
+                    {% endif %}
+
+
+                    <p>
+                        {{ recurso.modulo.nombre }}
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==========================================
+                 JUEGO
+            =========================================== -->
+
+            <section
+                class="juego-card"
+                id="juego-card"
+            >
+
+
+                <div id="juego-contenido">
+
+
+                    <!-- PROGRESO -->
+
+                    <div class="juego-progreso">
+
+
+                        <div
+                            class="juego-progreso-texto"
+                            id="juego-progreso-texto"
+                        >
+                            1 de 5
+                        </div>
+
+
+                        <div class="juego-barra">
+
+
+                            <div
+                                class="juego-barra-activa"
+                                id="juego-barra-activa"
+                            >
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- OBJETO -->
+
+                    <div
+                        class="juego-objeto"
+                        id="juego-objeto"
+                    >
+                        🥁
+                    </div>
+
+
+
+                    <!-- PREGUNTA -->
+
+                    <div class="juego-pregunta">
+
+
+                        <span
+                            id="juego-nombre"
+                        >
+                            Tambor
+                        </span>
+
+
+                        <h2
+                            id="juego-pregunta"
+                        >
+                            ¿Suena o no suena?
+                        </h2>
+
+
+                    </div>
+
+
+
+                    <!-- RESPUESTAS -->
+
+                    <div
+                        class="juego-respuestas"
+                        id="juego-respuestas"
+                    >
+                    </div>
+
+
+
+                    <!-- FEEDBACK -->
+
+                    <div
+                        class="juego-feedback"
+                        id="juego-feedback"
+                    >
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ======================================
+                     FINAL
+                ======================================= -->
+
+                <div
+                    class="juego-final"
+                    id="juego-final"
+                >
+
+
+                    <div class="juego-final-estrella">
+                        ★
+                    </div>
+
+
+                    <h2>
+                        ¡Muy bien!
+                    </h2>
+
+
+                    <p>
+                        Juego completado
+                    </p>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ==========================================
+                 FORMULARIO PARA COMPLETAR
+            =========================================== -->
+
+            <form
+                id="form-completar"
+                method="post"
+                action="{% url 'completar_recurso' recurso.id %}"
+            >
+
+                {% csrf_token %}
+
+            </form>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <script>
+
+        /* =================================================
+           CONFIGURACIÓN DEL JUEGO
+        ================================================= */
+
+        const ordenRecurso = Number(
+            "{{ recurso.orden }}"
+        );
+
+
+        let preguntas = [];
+
+        let textoPregunta = "";
+
+        let respuestasDisponibles = [];
+
+
+        /* =================================================
+           JUEGO 1
+           ¿SUENA O NO SUENA?
+        ================================================= */
+
+        if (ordenRecurso === 3) {
+
+
+            textoPregunta =
+                "¿Suena o no suena?";
+
+
+            respuestasDisponibles = [
+
+                {
+                    valor: "suena",
+                    texto: "🔊 Suena",
+                    clase: "respuesta-suena"
+                },
+
+                {
+                    valor: "no_suena",
+                    texto: "🤫 No suena",
+                    clase: "respuesta-silencio"
+                }
+
+            ];
+
+
+            preguntas = [
+
+                {
+                    nombre: "Tambor",
+                    objeto: "🥁",
+                    respuesta: "suena"
+                },
+
+                {
+                    nombre: "Almohada quieta",
+                    objeto: "🛏️",
+                    respuesta: "no_suena"
+                },
+
+                {
+                    nombre: "Campana",
+                    objeto: "🔔",
+                    respuesta: "suena"
+                },
+
+                {
+                    nombre: "Libro cerrado",
+                    objeto: "📕",
+                    respuesta: "no_suena"
+                },
+
+                {
+                    nombre: "Gatito",
+                    objeto: "🐱",
+                    respuesta: "suena"
+                }
+
+            ];
+
+        }
+
+
+        /* =================================================
+           JUEGO 2
+           ¿FUERTE O SUAVE?
+        ================================================= */
+
+        else {
+
+
+            textoPregunta =
+                "¿Suena fuerte o suave?";
+
+
+            respuestasDisponibles = [
+
+                {
+                    valor: "fuerte",
+                    texto: "📢 Fuerte",
+                    clase: "respuesta-fuerte"
+                },
+
+                {
+                    valor: "suave",
+                    texto: "🍃 Suave",
+                    clase: "respuesta-suave"
+                }
+
+            ];
+
+
+            preguntas = [
+
+                {
+                    nombre: "Tambor",
+                    objeto: "🥁",
+                    respuesta: "fuerte"
+                },
+
+                {
+                    nombre: "Pajarito",
+                    objeto: "🐦",
+                    respuesta: "suave"
+                },
+
+                {
+                    nombre: "Sirena",
+                    objeto: "🚨",
+                    respuesta: "fuerte"
+                },
+
+                {
+                    nombre: "Gatito ronroneando",
+                    objeto: "🐱",
+                    respuesta: "suave"
+                },
+
+                {
+                    nombre: "Campana grande",
+                    objeto: "🔔",
+                    respuesta: "fuerte"
+                }
+
+            ];
+
+        }
+
+
+
+        /* =================================================
+           VARIABLES
+        ================================================= */
+
+        let preguntaActual = 0;
+
+        let bloqueado = false;
+
+
+        const objeto =
+            document.getElementById(
+                "juego-objeto"
+            );
+
+
+        const nombre =
+            document.getElementById(
+                "juego-nombre"
+            );
+
+
+        const preguntaTexto =
+            document.getElementById(
+                "juego-pregunta"
+            );
+
+
+        const feedback =
+            document.getElementById(
+                "juego-feedback"
+            );
+
+
+        const progresoTexto =
+            document.getElementById(
+                "juego-progreso-texto"
+            );
+
+
+        const barra =
+            document.getElementById(
+                "juego-barra-activa"
+            );
+
+
+        const respuestasContenedor =
+            document.getElementById(
+                "juego-respuestas"
+            );
+
+
+        const contenido =
+            document.getElementById(
+                "juego-contenido"
+            );
+
+
+        const finalJuego =
+            document.getElementById(
+                "juego-final"
+            );
+
+
+        const form =
+            document.getElementById(
+                "form-completar"
+            );
+
+
+
+        /* =================================================
+           CREAR BOTONES
+        ================================================= */
+
+        function crearBotones() {
+
+
+            respuestasContenedor.innerHTML = "";
+
+
+            respuestasDisponibles.forEach(
+                (respuesta) => {
+
+
+                    const boton =
+                        document.createElement(
+                            "button"
+                        );
+
+
+                    boton.type =
+                        "button";
+
+
+                    boton.className =
+                        "juego-respuesta "
+                        + respuesta.clase;
+
+
+                    boton.dataset.respuesta =
+                        respuesta.valor;
+
+
+                    boton.textContent =
+                        respuesta.texto;
+
+
+                    boton.addEventListener(
+                        "click",
+                        responder
+                    );
+
+
+                    respuestasContenedor.appendChild(
+                        boton
+                    );
+
+
+                }
+            );
+
+        }
+
+
+
+        /* =================================================
+           MOSTRAR PREGUNTA
+        ================================================= */
+
+        function mostrarPregunta() {
+
+
+            const pregunta =
+                preguntas[preguntaActual];
+
+
+            objeto.textContent =
+                pregunta.objeto;
+
+
+            nombre.textContent =
+                pregunta.nombre;
+
+
+            preguntaTexto.textContent =
+                textoPregunta;
+
+
+            progresoTexto.textContent =
+                `${preguntaActual + 1} de ${preguntas.length}`;
+
+
+            barra.style.width =
+                `${
+                    (
+                        preguntaActual
+                        / preguntas.length
+                    ) * 100
+                }%`;
+
+
+            feedback.textContent = "";
+
+
+            feedback.className =
+                "juego-feedback";
+
+
+            bloqueado = false;
+
+        }
+
+
+
+        /* =================================================
+           RESPONDER
+        ================================================= */
+
+        function responder(event) {
+
+
+            if (bloqueado) {
+
+                return;
+
+            }
+
+
+            const respuesta =
+                event.currentTarget.dataset.respuesta;
+
+
+            const correcta =
+                preguntas[
+                    preguntaActual
+                ].respuesta;
+
+
+            if (
+                respuesta === correcta
+            ) {
+
+
+                bloqueado = true;
+
+
+                feedback.textContent =
+                    "✓ ¡Muy bien!";
+
+
+                feedback.className =
+                    "juego-feedback correcto";
+
+
+                setTimeout(
+                    siguientePregunta,
+                    850
+                );
+
+
+            }
+
+            else {
+
+
+                feedback.textContent =
+                    "Intenta otra vez";
+
+
+                feedback.className =
+                    "juego-feedback error";
+
+
+            }
+
+        }
+
+
+
+        /* =================================================
+           SIGUIENTE PREGUNTA
+        ================================================= */
+
+        function siguientePregunta() {
+
+
+            preguntaActual++;
+
+
+            if (
+                preguntaActual
+                >= preguntas.length
+            ) {
+
+
+                terminarJuego();
+
+                return;
+
+            }
+
+
+            mostrarPregunta();
+
+        }
+
+
+
+        /* =================================================
+           TERMINAR JUEGO
+        ================================================= */
+
+        async function terminarJuego() {
+
+
+            barra.style.width =
+                "100%";
+
+
+            contenido.style.display =
+                "none";
+
+
+            finalJuego.classList.add(
+                "visible"
+            );
+
+
+            const datos =
+                new FormData(
+                    form
+                );
+
+
+            try {
+
+
+                const respuesta =
+                    await fetch(
+                        form.action,
+                        {
+
+                            method: "POST",
+
+                            body: datos,
+
+                            credentials:
+                                "same-origin"
+
+                        }
+                    );
+
+
+                const resultado =
+                    await respuesta.json();
+
+
+                if (
+                    respuesta.ok
+                    && resultado.ok
+                ) {
+
+
+                    setTimeout(
+                        function () {
+
+                            window.location.href =
+                                "{% url 'acamari' %}";
+
+                        },
+                        1600
+                    );
+
+
+                }
+
+                else {
+
+
+                    feedback.textContent =
+                        "No se pudo guardar el progreso.";
+
+
+                }
+
+
+            }
+
+            catch (error) {
+
+
+                console.error(
+                    "No se pudo guardar el progreso.",
+                    error
+                );
+
+
+            }
+
+        }
+
+
+
+        /* =================================================
+           INICIO
+        ================================================= */
+
+        crearBotones();
+
+        mostrarPregunta();
+
+
+    </script>
+
+
+</body>
+
+</html>

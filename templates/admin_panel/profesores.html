@@ -1,0 +1,556 @@
+{% extends 'admin_panel/base.html' %}
+
+
+{% block title %}
+Profesores - Academia Mariachitos
+{% endblock %}
+
+
+{% block page_title %}
+Profesores
+{% endblock %}
+
+
+{% block page_description %}
+Administra los profesores registrados en tu escuela.
+{% endblock %}
+
+
+{% block content %}
+
+
+<style>
+
+    .acciones-profesor {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .icono-accion {
+        width: 34px;
+        height: 34px;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid #dfe3ea;
+        border-radius: 7px;
+
+        background: white;
+
+        text-decoration: none;
+
+        font-size: 15px;
+
+        cursor: pointer;
+    }
+
+    .icono-accion:hover {
+        background: #f3f4f7;
+    }
+
+    .form-eliminar {
+        display: inline;
+        margin: 0;
+    }
+
+    .editar-aviso {
+        background: #fff8ec;
+        border: 1px solid #f0d9ad;
+
+        padding: 12px;
+
+        border-radius: 8px;
+
+        margin-bottom: 20px;
+    }
+
+    .cancelar-edicion {
+        display: block;
+
+        text-align: center;
+
+        margin-top: 12px;
+
+        text-decoration: none;
+
+        color: #68758d;
+
+        font-size: 14px;
+    }
+
+</style>
+
+
+<div class="section-header">
+
+    <div>
+
+        <h2>
+            Profesores registrados
+        </h2>
+
+        <p>
+            Consulta, registra y administra profesores de tu escuela.
+        </p>
+
+    </div>
+
+</div>
+
+
+{% if error %}
+
+<div class="login-error">
+    {{ error }}
+</div>
+
+{% endif %}
+
+
+{% if mensaje %}
+
+<div class="success-message">
+    {{ mensaje }}
+</div>
+
+{% endif %}
+
+
+
+<div class="admin-panel-grid">
+
+
+    <!-- LISTA DE PROFESORES -->
+
+    <div class="admin-table-card">
+
+        <h3>
+            Lista de profesores
+        </h3>
+
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Nombre
+                    </th>
+
+                    <th>
+                        Correo
+                    </th>
+
+                    <th>
+                        Usuario
+                    </th>
+
+                    <th>
+                        Acciones
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for profesor in profesores %}
+
+                <tr>
+
+                    <td>
+                        {{ profesor.nombre }}
+                    </td>
+
+
+                    <td>
+                        {{ profesor.correo }}
+                    </td>
+
+
+                    <td>
+
+                        {% if profesor.usuario %}
+
+                            {{ profesor.usuario.username }}
+
+                        {% else %}
+
+                            Sin usuario
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="acciones-profesor">
+
+
+                            <!-- EDITAR -->
+
+                            <a
+                                href="{% url 'admin_profesores' %}?editar={{ profesor.id }}"
+                                class="icono-accion"
+                                title="Editar profesor"
+                            >
+                                ✏️
+                            </a>
+
+
+                            <!-- ELIMINAR -->
+
+                            <form
+                                method="post"
+                                class="form-eliminar"
+                                onsubmit="return confirm('¿Seguro que deseas eliminar al profesor {{ profesor.nombre }}?');"
+                            >
+
+                                {% csrf_token %}
+
+                                <input
+                                    type="hidden"
+                                    name="accion"
+                                    value="eliminar"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="profesor_id"
+                                    value="{{ profesor.id }}"
+                                >
+
+                                <button
+                                    type="submit"
+                                    class="icono-accion"
+                                    title="Eliminar profesor"
+                                >
+                                    🗑️
+                                </button>
+
+                            </form>
+
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="4">
+
+                        No hay profesores registrados.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+
+    <!-- FORMULARIO -->
+
+    <div class="admin-form-card">
+
+
+        {% if profesor_editar %}
+
+
+            <!-- EDITAR PROFESOR -->
+
+            <h3>
+                Editar profesor
+            </h3>
+
+
+            <div class="editar-aviso">
+
+                Editando:
+
+                <strong>
+                    {{ profesor_editar.nombre }}
+                </strong>
+
+            </div>
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+
+                <input
+                    type="hidden"
+                    name="accion"
+                    value="editar"
+                >
+
+
+                <input
+                    type="hidden"
+                    name="profesor_id"
+                    value="{{ profesor_editar.id }}"
+                >
+
+
+                <div class="form-group">
+
+                    <label for="nombre">
+                        Nombre completo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        value="{{ profesor_editar.nombre }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="correo">
+                        Correo
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        value="{{ profesor_editar.correo }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Usuario
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+
+                        {% if profesor_editar.usuario %}
+                            value="{{ profesor_editar.usuario.username }}"
+                        {% endif %}
+
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+
+                        Nueva contraseña
+
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                    >
+
+                    <small>
+
+                        Déjala vacía si no deseas cambiarla.
+
+                    </small>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password2">
+                        Confirmar nueva contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password2"
+                        name="password2"
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+
+                    Guardar cambios
+
+                </button>
+
+
+                <a
+                    href="{% url 'admin_profesores' %}"
+                    class="cancelar-edicion"
+                >
+
+                    Cancelar edición
+
+                </a>
+
+
+            </form>
+
+
+        {% else %}
+
+
+            <!-- AGREGAR PROFESOR -->
+
+            <h3>
+                Agregar profesor
+            </h3>
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+
+                <input
+                    type="hidden"
+                    name="accion"
+                    value="crear"
+                >
+
+
+                <div class="form-group">
+
+                    <label for="nombre">
+                        Nombre completo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="correo">
+                        Correo
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Usuario
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password2">
+                        Confirmar contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password2"
+                        name="password2"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+
+                    Registrar profesor
+
+                </button>
+
+
+            </form>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

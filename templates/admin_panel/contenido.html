@@ -1,0 +1,240 @@
+{% extends 'admin_panel/base.html' %}
+
+
+{% block title %}
+Contenido - Academia Mariachitos
+{% endblock %}
+
+
+{% block page_title %}
+Contenido
+{% endblock %}
+
+
+{% block page_description %}
+Consulta el contenido educativo disponible en Academia Mariachitos.
+{% endblock %}
+
+
+{% block content %}
+
+
+<style>
+
+    .contenido-resumen {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .contenido-card {
+        background: white;
+        border: 1px solid #e9ebf0;
+        border-radius: 14px;
+        padding: 22px;
+    }
+
+    .contenido-card span {
+        color: #68758d;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .contenido-card strong {
+        font-size: 32px;
+    }
+
+    .nivel-card {
+        background: white;
+        border: 1px solid #e9ebf0;
+        border-radius: 14px;
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+
+    .nivel-card h2 {
+        margin-bottom: 20px;
+    }
+
+    .modulo-card {
+        border-top: 1px solid #e9ebf0;
+        padding: 20px 0;
+    }
+
+    .modulo-card:first-of-type {
+        border-top: none;
+    }
+
+    .modulo-header {
+        margin-bottom: 15px;
+    }
+
+    .modulo-header h3 {
+        margin-bottom: 4px;
+    }
+
+    .modulo-header span {
+        color: #68758d;
+        font-size: 14px;
+    }
+
+    .recurso-lista {
+        display: grid;
+        gap: 10px;
+    }
+
+    .recurso-item {
+        display: grid;
+        grid-template-columns: 130px 1fr 80px;
+        align-items: center;
+        gap: 15px;
+
+        padding: 13px 15px;
+
+        background: #f8f9fb;
+        border-radius: 8px;
+    }
+
+    .tipo-recurso {
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .recurso-item a {
+        text-decoration: none;
+        color: #315eb8;
+        font-weight: 600;
+    }
+
+</style>
+
+
+<div class="contenido-resumen">
+
+    <div class="contenido-card">
+        <span>Niveles</span>
+        <strong>{{ total_niveles }}</strong>
+    </div>
+
+    <div class="contenido-card">
+        <span>Módulos</span>
+        <strong>{{ total_modulos }}</strong>
+    </div>
+
+    <div class="contenido-card">
+        <span>Recursos</span>
+        <strong>{{ total_recursos }}</strong>
+    </div>
+
+</div>
+
+
+{% for nivel in niveles %}
+
+<div class="nivel-card">
+
+    <h2>
+        {{ nivel.nombre }}
+    </h2>
+
+
+    {% for modulo in nivel.modulos.all %}
+
+    <div class="modulo-card">
+
+        <div class="modulo-header">
+
+            <h3>
+                {{ modulo.nombre }}
+            </h3>
+
+            <span>
+                Módulo {{ modulo.orden }}
+            </span>
+
+        </div>
+
+
+        <div class="recurso-lista">
+
+            {% for recurso in modulo.recursos.all %}
+
+            <div class="recurso-item">
+
+                <div class="tipo-recurso">
+
+                    {% if recurso.tipo == "aprendizaje" %}
+                        Aprendizaje
+
+                    {% elif recurso.tipo == "practica" %}
+                        Práctica
+
+                    {% elif recurso.tipo == "evaluacion" %}
+                        Evaluación
+
+                    {% else %}
+                        {{ recurso.tipo }}
+                    {% endif %}
+
+                </div>
+
+
+                <div>
+                    {{ recurso.titulo }}
+                </div>
+
+
+                <div>
+
+                    <a
+                        href="{{ recurso.url }}"
+                        target="_blank"
+                    >
+                        Ver
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            {% empty %}
+
+            <p>
+                Este módulo todavía no tiene recursos.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    {% empty %}
+
+    <p>
+        Este nivel todavía no tiene módulos.
+    </p>
+
+    {% endfor %}
+
+
+</div>
+
+
+{% empty %}
+
+<div class="admin-table-card">
+
+    <p>
+        No existen niveles registrados.
+    </p>
+
+</div>
+
+{% endfor %}
+
+
+{% endblock %}

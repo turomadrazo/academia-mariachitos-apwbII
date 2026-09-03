@@ -1,22 +1,108 @@
-"""
-URL configuration for config project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 from django.contrib import admin
 from django.urls import path
 
+from usuarios import views
+from contenido import views as contenido_views
+from progreso import views as progreso_views
+
+
 urlpatterns = [
-    path('admin/', admin.site.urls),
+
+    # =====================================================
+    # ALUMNO
+    # =====================================================
+
+    path(
+        "",
+        views.alumno_login,
+        name="alumno_login"
+    ),
+
+    path(
+        "acamari/",
+        views.acamari,
+        name="acamari"
+    ),
+
+    path(
+        "acamari/recurso/<int:recurso_id>/",
+        views.alumno_recurso,
+        name="alumno_recurso"
+    ),
+
+    path(
+        "acamari/recurso/<int:recurso_id>/completar/",
+        views.completar_recurso,
+        name="completar_recurso"
+    ),
+
+    path(
+        "acamari/logout/",
+        views.alumno_logout,
+        name="alumno_logout"
+    ),
+
+
+    # =====================================================
+    # ADMINISTRADOR TÉCNICO DJANGO
+    # =====================================================
+
+    path(
+        "django-admin/",
+        admin.site.urls
+    ),
+
+
+    # =====================================================
+    # ADMINISTRADOR DE ESCUELA
+    # =====================================================
+
+    path(
+        "admin/",
+        views.admin_login,
+        name="admin_login"
+    ),
+
+    path(
+        "admin/logout/",
+        views.admin_logout,
+        name="admin_logout"
+    ),
+
+    path(
+        "admin/dashboard/",
+        views.admin_dashboard,
+        name="admin_dashboard"
+    ),
+
+    path(
+        "admin/profesores/",
+        views.admin_profesores,
+        name="admin_profesores"
+    ),
+
+    path(
+        "admin/alumnos/",
+        views.admin_alumnos,
+        name="admin_alumnos"
+    ),
+
+    path(
+        "admin/grupos/",
+        views.admin_grupos,
+        name="admin_grupos"
+    ),
+
+    path(
+        "admin/contenido/",
+        contenido_views.admin_contenido,
+        name="admin_contenido"
+    ),
+
+    path(
+        "admin/reportes/",
+        progreso_views.admin_reportes,
+        name="admin_reportes"
+    ),
+
 ]

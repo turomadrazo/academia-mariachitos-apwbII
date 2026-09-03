@@ -1,0 +1,263 @@
+{% extends 'admin_panel/base.html' %}
+
+
+{% block title %}
+Reportes - Academia Mariachitos
+{% endblock %}
+
+
+{% block page_title %}
+Reportes
+{% endblock %}
+
+
+{% block page_description %}
+Consulta el progreso y resultados de los alumnos.
+{% endblock %}
+
+
+{% block content %}
+
+
+<style>
+
+    .reportes-resumen {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .reporte-card {
+        background: white;
+        border: 1px solid #e9ebf0;
+        border-radius: 14px;
+        padding: 22px;
+    }
+
+    .reporte-card span {
+        display: block;
+        color: #68758d;
+        margin-bottom: 8px;
+    }
+
+    .reporte-card strong {
+        font-size: 32px;
+    }
+
+    .estado-reporte {
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .estado-completado {
+        color: #287a3c;
+    }
+
+    .estado-pendiente {
+        color: #a05f12;
+    }
+
+    .estado-progreso {
+        color: #315eb8;
+    }
+
+    @media (max-width: 1000px) {
+
+        .reportes-resumen {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+    }
+
+</style>
+
+
+<div class="reportes-resumen">
+
+    <div class="reporte-card">
+        <span>Alumnos</span>
+        <strong>{{ total_alumnos }}</strong>
+    </div>
+
+    <div class="reporte-card">
+        <span>Registros de progreso</span>
+        <strong>{{ total_progresos }}</strong>
+    </div>
+
+    <div class="reporte-card">
+        <span>Recursos completados</span>
+        <strong>{{ total_completados }}</strong>
+    </div>
+
+    <div class="reporte-card">
+        <span>Evaluaciones con resultado</span>
+        <strong>{{ evaluaciones_con_resultado }}</strong>
+    </div>
+
+</div>
+
+
+<div class="admin-table-card">
+
+    <h3>
+        Progreso de alumnos
+    </h3>
+
+
+    <table class="admin-table">
+
+        <thead>
+
+            <tr>
+
+                <th>
+                    Alumno
+                </th>
+
+                <th>
+                    Grupo
+                </th>
+
+                <th>
+                    Nivel
+                </th>
+
+                <th>
+                    Recurso
+                </th>
+
+                <th>
+                    Estado
+                </th>
+
+                <th>
+                    Resultado
+                </th>
+
+                <th>
+                    Actualización
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for progreso in progresos %}
+
+            <tr>
+
+                <td>
+                    {{ progreso.alumno.nombre }}
+                </td>
+
+
+                <td>
+
+                    {% if progreso.alumno.grupo %}
+
+                        {{ progreso.alumno.grupo.nombre }}
+
+                    {% else %}
+
+                        Sin grupo
+
+                    {% endif %}
+
+                </td>
+
+
+                <td>
+
+                    {% if progreso.alumno.nivel %}
+
+                        {{ progreso.alumno.nivel.nombre }}
+
+                    {% else %}
+
+                        Sin nivel
+
+                    {% endif %}
+
+                </td>
+
+
+                <td>
+                    {{ progreso.recurso.titulo }}
+                </td>
+
+
+                <td>
+
+                    {% if progreso.estado == "completado" %}
+
+                        <span class="estado-reporte estado-completado">
+                            Completado
+                        </span>
+
+                    {% elif progreso.estado == "en_progreso" %}
+
+                        <span class="estado-reporte estado-progreso">
+                            En progreso
+                        </span>
+
+                    {% else %}
+
+                        <span class="estado-reporte estado-pendiente">
+                            Pendiente
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+
+                <td>
+
+                    {% if progreso.resultado != None %}
+
+                        {{ progreso.resultado }}
+
+                    {% else %}
+
+                        -
+
+                    {% endif %}
+
+                </td>
+
+
+                <td>
+
+                    {{ progreso.fecha_actualizacion|date:"d/m/Y H:i" }}
+
+                </td>
+
+            </tr>
+
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="7">
+
+                    No existen registros de progreso.
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,167 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+        Academia Mariachitos
+        {% endblock %}
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/admin.css' %}"
+    >
+
+</head>
+
+
+<body class="admin-body">
+
+<div class="admin-layout">
+
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <h2>
+                Academia
+            </h2>
+
+            <span>
+                Mariachitos
+            </span>
+
+        </div>
+
+
+        <div class="school-box">
+
+            <strong>
+                Colegio Panamericano
+            </strong>
+
+            <span>
+                Administración
+            </span>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="{% url 'admin_dashboard' %}">
+                Inicio
+            </a>
+
+            <a href="{% url 'admin_profesores' %}">
+                Profesores
+            </a>
+
+            <a href="{% url 'admin_alumnos' %}">
+                Alumnos
+            </a>
+
+            <a href="{% url 'admin_grupos' %}">
+                Grupos
+            </a>
+
+            <a href="{% url 'admin_contenido' %}">
+                Contenido
+            </a>
+
+            <a href="{% url 'admin_reportes' %}">
+                Reportes
+            </a>
+
+            <a href="#">
+                Configuración
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <a
+                href="{% url 'admin_logout' %}"
+                onclick="return confirm('¿Deseas cerrar sesión?');"
+            >
+                Cerrar sesión
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="admin-main">
+
+
+        <header class="admin-header">
+
+            <div>
+
+                <h1>
+                    {% block page_title %}
+                    Inicio
+                    {% endblock %}
+                </h1>
+
+                <p>
+                    {% block page_description %}
+                    {% endblock %}
+                </p>
+
+            </div>
+
+
+            <div class="admin-user">
+
+                <div class="admin-avatar">
+                    LH
+                </div>
+
+                <div>
+
+                    <strong>
+                        Laura Hernández
+                    </strong>
+
+                    <span>
+                        Administrador de Escuela
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="admin-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

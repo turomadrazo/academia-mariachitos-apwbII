@@ -1,0 +1,564 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {{ recurso.titulo }} | Academia Mariachitos
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/alumno.css' %}"
+    >
+
+    <style>
+
+        .recurso-pagina {
+            min-height: 100vh;
+            padding: 30px;
+            background: #f7f7fb;
+        }
+
+        .recurso-contenedor {
+            width: min(100%, 1000px);
+            margin: 0 auto;
+        }
+
+        .recurso-superior {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .recurso-volver {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-width: 52px;
+            height: 52px;
+
+            padding: 0 18px;
+
+            border-radius: 16px;
+
+            background: white;
+            color: #333;
+
+            text-decoration: none;
+
+            font-size: 22px;
+            font-weight: 700;
+
+            box-shadow: 0 4px 14px rgba(
+                0,
+                0,
+                0,
+                0.08
+            );
+        }
+
+        .recurso-info h1 {
+            margin: 0;
+
+            font-size: clamp(
+                24px,
+                4vw,
+                38px
+            );
+        }
+
+        .recurso-info p {
+            margin: 6px 0 0;
+            color: #777;
+        }
+
+
+        /* ==============================================
+           VIDEO
+        ============================================== */
+
+        .reproductor-contenedor {
+            position: relative;
+
+            overflow: hidden;
+
+            background: #111;
+
+            border-radius: 28px;
+
+            box-shadow: 0 12px 30px rgba(
+                0,
+                0,
+                0,
+                0.12
+            );
+        }
+
+        .reproductor-video {
+            display: block;
+
+            width: 100%;
+            aspect-ratio: 16 / 9;
+
+            background: #000;
+        }
+
+
+        /* ==============================================
+           TOCA PARA EMPEZAR
+        ============================================== */
+
+        .video-inicio {
+            position: absolute;
+
+            inset: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(
+                20,
+                20,
+                35,
+                0.48
+            );
+
+            cursor: pointer;
+
+            border: none;
+
+            z-index: 10;
+        }
+
+        .video-inicio.oculto {
+            display: none;
+        }
+
+        .video-inicio-contenido {
+            min-width: 280px;
+
+            padding: 28px 38px;
+
+            border-radius: 28px;
+
+            background: #f05a35;
+
+            color: white;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 12px;
+
+            box-shadow: 0 12px 30px rgba(
+                0,
+                0,
+                0,
+                0.24
+            );
+
+            animation: latido 1.6s ease-in-out infinite;
+        }
+
+        .video-inicio-icono {
+            width: 92px;
+            height: 92px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            color: #f05a35;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding-left: 7px;
+
+            font-size: 48px;
+            font-weight: 900;
+        }
+
+        .video-inicio-texto {
+            font-size: clamp(
+                24px,
+                4vw,
+                34px
+            );
+
+            font-weight: 900;
+
+            text-align: center;
+        }
+
+        @keyframes latido {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.04);
+            }
+
+        }
+
+
+        /* ==============================================
+           MENSAJES
+        ============================================== */
+
+        .recurso-mensaje {
+            display: none;
+
+            margin-top: 24px;
+
+            padding: 22px;
+
+            border-radius: 20px;
+
+            background: #e9f8ec;
+
+            text-align: center;
+
+            font-size: 24px;
+            font-weight: 800;
+
+            color: #28743a;
+        }
+
+        .recurso-mensaje.visible {
+            display: block;
+        }
+
+        .recurso-error {
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 18px;
+
+            border-radius: 18px;
+
+            background: #ffeaea;
+
+            color: #9a3030;
+
+            text-align: center;
+
+            font-weight: 700;
+        }
+
+        .recurso-error.visible {
+            display: block;
+        }
+
+
+        /* ==============================================
+           RESPONSIVE
+        ============================================== */
+
+        @media (max-width: 700px) {
+
+            .recurso-pagina {
+                padding: 18px;
+            }
+
+            .recurso-superior {
+                align-items: flex-start;
+            }
+
+            .recurso-volver {
+                min-width: 46px;
+                height: 46px;
+            }
+
+            .video-inicio-contenido {
+                min-width: 220px;
+
+                padding: 22px 26px;
+            }
+
+            .video-inicio-icono {
+                width: 72px;
+                height: 72px;
+
+                font-size: 38px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <main class="recurso-pagina">
+
+        <div class="recurso-contenedor">
+
+
+            <div class="recurso-superior">
+
+                <a
+                    href="{% url 'acamari' %}"
+                    class="recurso-volver"
+                    aria-label="Regresar a Acamari"
+                >
+                    ←
+                </a>
+
+
+                <div class="recurso-info">
+
+                    <h1>
+                        {{ recurso.titulo }}
+                    </h1>
+
+                    <p>
+                        {{ recurso.modulo.nombre }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="reproductor-contenedor">
+
+                <video
+                    id="video-recurso"
+                    class="reproductor-video"
+                    controls
+                    playsinline
+                >
+
+                    <source
+                        src="{{ recurso.url }}"
+                        type="video/mp4"
+                    >
+
+                    Tu navegador no puede reproducir este video.
+
+                </video>
+
+
+                <button
+                    type="button"
+                    id="video-inicio"
+                    class="video-inicio"
+                    aria-label="Toca para empezar el video"
+                >
+
+                    <span class="video-inicio-contenido">
+
+                        <span class="video-inicio-icono">
+                            ▶
+                        </span>
+
+                        <span class="video-inicio-texto">
+                            TOCA PARA EMPEZAR
+                        </span>
+
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="mensaje-completado"
+                class="recurso-mensaje"
+            >
+                ★ ¡Actividad completada!
+            </div>
+
+
+            <div
+                id="mensaje-error"
+                class="recurso-error"
+            >
+                No pudimos guardar tu avance.
+            </div>
+
+
+            <form
+                id="form-completar"
+                method="post"
+                action="{% url 'completar_recurso' recurso.id %}"
+            >
+
+                {% csrf_token %}
+
+            </form>
+
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const video = document.getElementById(
+            "video-recurso"
+        );
+
+        const botonInicio = document.getElementById(
+            "video-inicio"
+        );
+
+        const form = document.getElementById(
+            "form-completar"
+        );
+
+        const mensajeCompletado = document.getElementById(
+            "mensaje-completado"
+        );
+
+        const mensajeError = document.getElementById(
+            "mensaje-error"
+        );
+
+        let progresoGuardado = false;
+
+
+        // ==============================================
+        // EMPEZAR VIDEO
+        // ==============================================
+
+        botonInicio.addEventListener(
+            "click",
+            async function () {
+
+                try {
+
+                    await video.play();
+
+                    botonInicio.classList.add(
+                        "oculto"
+                    );
+
+                }
+
+                catch (error) {
+
+                    console.error(
+                        "No se pudo iniciar el video:",
+                        error
+                    );
+
+                }
+
+            }
+        );
+
+
+        // ==============================================
+        // COMPLETAR RECURSO
+        // ==============================================
+
+        video.addEventListener(
+            "ended",
+            async function () {
+
+                if (progresoGuardado) {
+                    return;
+                }
+
+                progresoGuardado = true;
+
+
+                const datos = new FormData(
+                    form
+                );
+
+
+                try {
+
+                    const respuesta = await fetch(
+                        form.action,
+                        {
+                            method: "POST",
+                            body: datos,
+                            credentials: "same-origin"
+                        }
+                    );
+
+
+                    const resultado = await respuesta.json();
+
+
+                    if (
+                        respuesta.ok
+                        && resultado.ok
+                    ) {
+
+                        mensajeCompletado.classList.add(
+                            "visible"
+                        );
+
+
+                        setTimeout(
+                            function () {
+
+                                window.location.href =
+                                    "{% url 'acamari' %}";
+
+                            },
+                            1400
+                        );
+
+                    }
+
+                    else {
+
+                        progresoGuardado = false;
+
+                        mensajeError.classList.add(
+                            "visible"
+                        );
+
+                    }
+
+                }
+
+                catch (error) {
+
+                    progresoGuardado = false;
+
+                    mensajeError.classList.add(
+                        "visible"
+                    );
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

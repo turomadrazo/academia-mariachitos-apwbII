@@ -1,0 +1,126 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Academia Mariachitos - Administrador</title>
+
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+
+<body class="login-body">
+
+    <main class="login-container">
+
+        <!-- Lado izquierdo -->
+        <section class="login-info">
+
+            <div class="login-logo">
+                <h1>Academia<br><span>Mariachitos</span></h1>
+            </div>
+
+            <div class="login-welcome">
+                <h2>Bienvenido</h2>
+
+                <h3>Administrador de Escuela</h3>
+
+                <p>
+                    Este es el acceso exclusivo para administradores de escuela.
+                    Desde aquí podrás gestionar profesores, alumnos, grupos y
+                    otros elementos de Academia Mariachitos.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- Lado derecho -->
+        <section class="login-form-section">
+
+            <div class="login-card">
+
+                <div class="login-icon">
+                    🏫
+                </div>
+
+                <h2>Acceso para</h2>
+
+                <h1>Administrador de Escuela</h1>
+
+                <p class="login-description">
+                    Inicia sesión para acceder al panel de administración de tu escuela.
+                </p>
+                {% if error %}
+                    <div class="login-error">
+                         {{ error }}
+                    </div>
+                {% endif %}
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="correo">Correo electrónico</label>
+
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            placeholder="ejemplo@colegiopanamericano.edu.mx"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Ingresa tu contraseña"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="remember">
+                        <input type="checkbox" id="recordar">
+                        <label for="recordar">
+                            Recordarme en este dispositivo
+                        </label>
+                    </div>
+
+
+                    <button type="submit" class="login-button">
+                        Iniciar sesión
+                    </button>
+
+                </form>
+
+
+                <a href="#" class="forgot-password">
+                    ¿Olvidaste tu contraseña?
+                </a>
+
+                <div class="login-help">
+                    <strong>¿Necesitas ayuda?</strong>
+
+                    <p>
+                        Contacta al soporte de Academia Mariachitos.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

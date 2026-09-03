@@ -1,0 +1,483 @@
+{% extends 'admin_panel/base.html' %}
+
+
+{% block title %}
+Grupos - Academia Mariachitos
+{% endblock %}
+
+
+{% block page_title %}
+Grupos
+{% endblock %}
+
+
+{% block page_description %}
+Administra los grupos de tu escuela.
+{% endblock %}
+
+
+{% block content %}
+
+
+<style>
+
+    .acciones-grupo {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .icono-accion {
+        width: 34px;
+        height: 34px;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid #dfe3ea;
+        border-radius: 7px;
+
+        background: white;
+
+        text-decoration: none;
+
+        font-size: 15px;
+
+        cursor: pointer;
+    }
+
+    .icono-accion:hover {
+        background: #f3f4f7;
+    }
+
+    .icono-eliminar:hover {
+        background: #fff0f0;
+        border-color: #f2b8b5;
+    }
+
+    .form-eliminar {
+        display: inline;
+        margin: 0;
+    }
+
+    .editar-aviso {
+        background: #fff8ec;
+
+        border: 1px solid #f0d9ad;
+
+        padding: 12px;
+
+        border-radius: 8px;
+
+        margin-bottom: 20px;
+    }
+
+    .cancelar-edicion {
+        display: block;
+
+        text-align: center;
+
+        margin-top: 12px;
+
+        text-decoration: none;
+
+        color: #68758d;
+
+        font-size: 14px;
+    }
+
+</style>
+
+
+<div class="section-header">
+
+    <div>
+
+        <h2>
+            Grupos registrados
+        </h2>
+
+        <p>
+            Crea grupos y asigna un profesor responsable.
+        </p>
+
+    </div>
+
+</div>
+
+
+{% if error %}
+
+<div class="login-error">
+    {{ error }}
+</div>
+
+{% endif %}
+
+
+{% if mensaje %}
+
+<div class="success-message">
+    {{ mensaje }}
+</div>
+
+{% endif %}
+
+
+
+<div class="admin-panel-grid">
+
+
+    <!-- LISTA DE GRUPOS -->
+
+    <div class="admin-table-card">
+
+        <h3>
+            Lista de grupos
+        </h3>
+
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Grupo
+                    </th>
+
+                    <th>
+                        Profesor
+                    </th>
+
+                    <th>
+                        Alumnos
+                    </th>
+
+                    <th>
+                        Acciones
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for grupo in grupos %}
+
+                <tr>
+
+                    <td>
+                        {{ grupo.nombre }}
+                    </td>
+
+
+                    <td>
+
+                        {% if grupo.profesor %}
+
+                            {{ grupo.profesor.nombre }}
+
+                        {% else %}
+
+                            Sin profesor
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+                        {{ grupo.alumno_set.count }}
+                    </td>
+
+
+                    <td>
+
+                        <div class="acciones-grupo">
+
+
+                            <!-- EDITAR -->
+
+                            <a
+                                href="{% url 'admin_grupos' %}?editar={{ grupo.id }}"
+                                class="icono-accion"
+                                title="Editar grupo"
+                            >
+                                ✏️
+                            </a>
+
+
+                            <!-- ELIMINAR -->
+
+                            <form
+                                method="post"
+                                class="form-eliminar"
+                                onsubmit="return confirm('¿Seguro que deseas eliminar el grupo {{ grupo.nombre }}?');"
+                            >
+
+                                {% csrf_token %}
+
+                                <input
+                                    type="hidden"
+                                    name="accion"
+                                    value="eliminar"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="grupo_id"
+                                    value="{{ grupo.id }}"
+                                >
+
+
+                                <button
+                                    type="submit"
+                                    class="icono-accion icono-eliminar"
+                                    title="Eliminar grupo"
+                                >
+                                    🗑️
+                                </button>
+
+                            </form>
+
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="4">
+                        No existen grupos registrados.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+
+    <!-- FORMULARIO -->
+
+    <div class="admin-form-card">
+
+
+        {% if grupo_editar %}
+
+
+            <!-- EDITAR GRUPO -->
+
+            <h3>
+                Editar grupo
+            </h3>
+
+
+            <div class="editar-aviso">
+
+                Editando:
+
+                <strong>
+                    {{ grupo_editar.nombre }}
+                </strong>
+
+            </div>
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+
+                <input
+                    type="hidden"
+                    name="accion"
+                    value="editar"
+                >
+
+
+                <input
+                    type="hidden"
+                    name="grupo_id"
+                    value="{{ grupo_editar.id }}"
+                >
+
+
+                <div class="form-group">
+
+                    <label for="nombre">
+                        Nombre del grupo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        value="{{ grupo_editar.nombre }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="profesor">
+                        Profesor asignado
+                    </label>
+
+
+                    <select
+                        id="profesor"
+                        name="profesor"
+                    >
+
+                        <option value="">
+                            Sin profesor asignado
+                        </option>
+
+
+                        {% for profesor in profesores %}
+
+                        <option
+                            value="{{ profesor.id }}"
+
+                            {% if grupo_editar.profesor and grupo_editar.profesor.id == profesor.id %}
+                                selected
+                            {% endif %}
+                        >
+
+                            {{ profesor.nombre }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    Guardar cambios
+                </button>
+
+
+                <a
+                    href="{% url 'admin_grupos' %}"
+                    class="cancelar-edicion"
+                >
+                    Cancelar edición
+                </a>
+
+
+            </form>
+
+
+        {% else %}
+
+
+            <!-- CREAR GRUPO -->
+
+            <h3>
+                Crear grupo
+            </h3>
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+
+                <input
+                    type="hidden"
+                    name="accion"
+                    value="crear"
+                >
+
+
+                <div class="form-group">
+
+                    <label for="nombre">
+                        Nombre del grupo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Ej. 1A"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="profesor">
+                        Profesor asignado
+                    </label>
+
+                    <select
+                        id="profesor"
+                        name="profesor"
+                    >
+
+                        <option value="">
+                            Sin profesor asignado
+                        </option>
+
+
+                        {% for profesor in profesores %}
+
+                        <option value="{{ profesor.id }}">
+                            {{ profesor.nombre }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    Crear grupo
+                </button>
+
+
+            </form>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

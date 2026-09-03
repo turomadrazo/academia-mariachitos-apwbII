@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Evaluación | Academia Mariachitos
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #fff7d8;
+            color: #25304a;
+        }
+
+
+        .evaluacion-pagina {
+            min-height: 100vh;
+            padding: 28px;
+        }
+
+
+        .evaluacion-contenedor {
+            width: min(900px, 100%);
+            margin: 0 auto;
+        }
+
+
+        /* ==================================================
+           ENCABEZADO
+        ================================================== */
+
+        .evaluacion-superior {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+
+        .evaluacion-volver {
+            width: 52px;
+            height: 52px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            background: white;
+
+            border-radius: 16px;
+
+            color: #25304a;
+
+            text-decoration: none;
+
+            font-size: 24px;
+            font-weight: 900;
+
+            box-shadow:
+                0 4px 14px
+                rgba(0, 0, 0, 0.08);
+        }
+
+
+        .evaluacion-titulo h1 {
+            font-size: 32px;
+            color: #313b57;
+        }
+
+
+        .evaluacion-titulo p {
+            margin-top: 3px;
+            color: #777;
+            font-weight: 600;
+        }
+
+
+        /* ==================================================
+           TARJETA
+        ================================================== */
+
+        .evaluacion-card {
+            min-height: 520px;
+
+            padding: 35px;
+
+            background: white;
+
+            border-radius: 30px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* ==================================================
+           PROGRESO
+        ================================================== */
+
+        .evaluacion-progreso {
+            width: 100%;
+            max-width: 520px;
+            margin-bottom: 25px;
+        }
+
+
+        .evaluacion-progreso-texto {
+            margin-bottom: 8px;
+
+            color: #667085;
+
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+
+        .evaluacion-barra {
+            width: 100%;
+            height: 13px;
+
+            background: #ececf0;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+        }
+
+
+        .evaluacion-barra-activa {
+            width: 0;
+            height: 100%;
+
+            background: #78bf55;
+
+            border-radius: 20px;
+
+            transition: width 0.35s ease;
+        }
+
+
+        /* ==================================================
+           PREGUNTA
+        ================================================== */
+
+        .evaluacion-objeto {
+            width: 190px;
+            height: 190px;
+
+            margin-bottom: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #fff2b8;
+
+            border-radius: 32px;
+
+            font-size: 100px;
+        }
+
+
+        .evaluacion-pregunta {
+            max-width: 620px;
+            margin-bottom: 28px;
+        }
+
+
+        .evaluacion-pregunta h2 {
+            font-size: clamp(
+                27px,
+                5vw,
+                40px
+            );
+
+            color: #25304a;
+        }
+
+
+        /* ==================================================
+           RESPUESTAS
+        ================================================== */
+
+        .evaluacion-respuestas {
+            width: 100%;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 260px));
+
+            justify-content: center;
+
+            gap: 18px;
+        }
+
+
+        .evaluacion-respuesta {
+            min-height: 88px;
+
+            padding: 16px;
+
+            border: none;
+
+            border-radius: 24px;
+
+            background: #55acd7;
+
+            color: white;
+
+            font-size: 23px;
+            font-weight: 900;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.15s ease;
+        }
+
+
+        .evaluacion-respuesta:nth-child(2) {
+            background: #8754c7;
+        }
+
+
+        .evaluacion-respuesta:hover {
+            transform: translateY(-3px);
+        }
+
+
+        /* ==================================================
+           RESULTADO
+        ================================================== */
+
+        .resultado {
+            display: none;
+
+            flex-direction: column;
+            align-items: center;
+
+            gap: 14px;
+        }
+
+
+        .resultado.visible {
+            display: flex;
+        }
+
+
+        .resultado-estrella {
+            font-size: 95px;
+            color: #f1b51d;
+        }
+
+
+        .resultado h2 {
+            font-size: 38px;
+            color: #313b57;
+        }
+
+
+        .resultado-calificacion {
+            font-size: 52px;
+            font-weight: 900;
+
+            color: #55a43d;
+        }
+
+
+        .resultado-mensaje {
+            max-width: 520px;
+
+            font-size: 21px;
+
+            line-height: 1.45;
+
+            color: #667085;
+        }
+
+
+        .resultado-acciones {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+
+            gap: 14px;
+
+            margin-top: 10px;
+        }
+
+
+        .resultado-boton {
+            min-height: 55px;
+
+            padding: 12px 25px;
+
+            border: none;
+
+            border-radius: 18px;
+
+            font-size: 18px;
+            font-weight: 900;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        .resultado-repetir {
+            background: #ef6b46;
+            color: white;
+        }
+
+
+        .resultado-continuar {
+            background: #78bf55;
+            color: white;
+        }
+
+
+        /* ==================================================
+           RESPONSIVE
+        ================================================== */
+
+        @media (max-width: 600px) {
+
+            .evaluacion-pagina {
+                padding: 18px;
+            }
+
+
+            .evaluacion-card {
+                padding: 24px 16px;
+            }
+
+
+            .evaluacion-objeto {
+                width: 150px;
+                height: 150px;
+
+                font-size: 78px;
+            }
+
+
+            .evaluacion-respuestas {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="evaluacion-pagina">
+
+
+        <div class="evaluacion-contenedor">
+
+
+            <div class="evaluacion-superior">
+
+
+                <a
+                    href="{% url 'acamari' %}"
+                    class="evaluacion-volver"
+                >
+                    ←
+                </a>
+
+
+                <div class="evaluacion-titulo">
+
+                    <h1>
+                        Evaluación
+                    </h1>
+
+                    <p>
+                        {{ recurso.modulo.nombre }}
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <section class="evaluacion-card">
+
+
+                <!-- ======================================
+                     PREGUNTAS
+                ======================================= -->
+
+                <div id="evaluacion-contenido">
+
+
+                    <div class="evaluacion-progreso">
+
+
+                        <div
+                            class="evaluacion-progreso-texto"
+                            id="evaluacion-progreso-texto"
+                        >
+                            1 de 3
+                        </div>
+
+
+                        <div class="evaluacion-barra">
+
+
+                            <div
+                                class="evaluacion-barra-activa"
+                                id="evaluacion-barra-activa"
+                            >
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div
+                        class="evaluacion-objeto"
+                        id="evaluacion-objeto"
+                    >
+                        🔔
+                    </div>
+
+
+
+                    <div class="evaluacion-pregunta">
+
+                        <h2
+                            id="evaluacion-pregunta"
+                        >
+                        </h2>
+
+                    </div>
+
+
+
+                    <div
+                        class="evaluacion-respuestas"
+                        id="evaluacion-respuestas"
+                    >
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ======================================
+                     RESULTADO
+                ======================================= -->
+
+                <div
+                    class="resultado"
+                    id="resultado"
+                >
+
+
+                    <div class="resultado-estrella">
+                        ★
+                    </div>
+
+
+                    <h2 id="resultado-titulo">
+                        ¡Muy bien!
+                    </h2>
+
+
+                    <div
+                        class="resultado-calificacion"
+                        id="resultado-calificacion"
+                    >
+                        100
+                    </div>
+
+
+                    <p
+                        class="resultado-mensaje"
+                        id="resultado-mensaje"
+                    >
+                    </p>
+
+
+                    <div class="resultado-acciones">
+
+
+                        <button
+                            type="button"
+                            class="
+                                resultado-boton
+                                resultado-repetir
+                            "
+                            id="boton-repetir"
+                        >
+                            ↻ Intentar otra vez
+                        </button>
+
+
+                        <a
+                            href="{% url 'acamari' %}"
+                            class="
+                                resultado-boton
+                                resultado-continuar
+                            "
+                            id="boton-continuar"
+                        >
+                            Continuar →
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <form
+                id="form-evaluacion"
+                action="{% url 'completar_recurso' recurso.id %}"
+                method="post"
+            >
+
+                {% csrf_token %}
+
+            </form>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <script>
+
+        /* =================================================
+           DATOS
+        ================================================= */
+
+        const nombreCompleto =
+            "{{ alumno.nombre|escapejs }}";
+
+
+        const nombreAlumno =
+            nombreCompleto.split(" ")[0];
+
+
+        const preguntas = [
+
+            {
+                objeto: "🔔",
+
+                pregunta:
+                    "La campana está sonando. ¿Hay sonido?",
+
+                respuestas: [
+                    {
+                        texto: "🔊 Sí",
+                        correcta: true
+                    },
+                    {
+                        texto: "🤫 No",
+                        correcta: false
+                    }
+                ]
+            },
+
+
+            {
+                objeto: "🐱",
+
+                pregunta:
+                    "Un gatito está ronroneando. ¿Suena fuerte o suave?",
+
+                respuestas: [
+                    {
+                        texto: "📢 Fuerte",
+                        correcta: false
+                    },
+                    {
+                        texto: "🍃 Suave",
+                        correcta: true
+                    }
+                ]
+            },
+
+
+            {
+                objeto: "🛏️",
+
+                pregunta:
+                    "Una almohada está quieta. ¿Produce sonido?",
+
+                respuestas: [
+                    {
+                        texto: "🔊 Sí",
+                        correcta: false
+                    },
+                    {
+                        texto: "🤫 No",
+                        correcta: true
+                    }
+                ]
+            }
+
+        ];
+
+
+
+        let preguntaActual = 0;
+
+        let respuestasCorrectas = 0;
+
+
+
+        const contenido =
+            document.getElementById(
+                "evaluacion-contenido"
+            );
+
+
+        const objeto =
+            document.getElementById(
+                "evaluacion-objeto"
+            );
+
+
+        const preguntaTexto =
+            document.getElementById(
+                "evaluacion-pregunta"
+            );
+
+
+        const respuestas =
+            document.getElementById(
+                "evaluacion-respuestas"
+            );
+
+
+        const progresoTexto =
+            document.getElementById(
+                "evaluacion-progreso-texto"
+            );
+
+
+        const barra =
+            document.getElementById(
+                "evaluacion-barra-activa"
+            );
+
+
+        const resultado =
+            document.getElementById(
+                "resultado"
+            );
+
+
+        const resultadoTitulo =
+            document.getElementById(
+                "resultado-titulo"
+            );
+
+
+        const resultadoCalificacion =
+            document.getElementById(
+                "resultado-calificacion"
+            );
+
+
+        const resultadoMensaje =
+            document.getElementById(
+                "resultado-mensaje"
+            );
+
+
+        const botonRepetir =
+            document.getElementById(
+                "boton-repetir"
+            );
+
+
+        const botonContinuar =
+            document.getElementById(
+                "boton-continuar"
+            );
+
+
+        const form =
+            document.getElementById(
+                "form-evaluacion"
+            );
+
+
+
+        /* =================================================
+           MOSTRAR PREGUNTA
+        ================================================= */
+
+        function mostrarPregunta() {
+
+
+            const actual =
+                preguntas[preguntaActual];
+
+
+            objeto.textContent =
+                actual.objeto;
+
+
+            preguntaTexto.textContent =
+                actual.pregunta;
+
+
+            progresoTexto.textContent =
+                `${preguntaActual + 1} de ${preguntas.length}`;
+
+
+            barra.style.width =
+                `${
+                    (
+                        preguntaActual
+                        / preguntas.length
+                    ) * 100
+                }%`;
+
+
+            respuestas.innerHTML = "";
+
+
+            actual.respuestas.forEach(
+                (respuesta) => {
+
+
+                    const boton =
+                        document.createElement(
+                            "button"
+                        );
+
+
+                    boton.type =
+                        "button";
+
+
+                    boton.className =
+                        "evaluacion-respuesta";
+
+
+                    boton.textContent =
+                        respuesta.texto;
+
+
+                    boton.addEventListener(
+                        "click",
+                        function () {
+
+                            responder(
+                                respuesta.correcta
+                            );
+
+                        }
+                    );
+
+
+                    respuestas.appendChild(
+                        boton
+                    );
+
+
+                }
+            );
+
+        }
+
+
+
+        /* =================================================
+           RESPONDER
+        ================================================= */
+
+        function responder(esCorrecta) {
+
+
+            if (esCorrecta) {
+
+                respuestasCorrectas++;
+
+            }
+
+
+            preguntaActual++;
+
+
+            if (
+                preguntaActual
+                >= preguntas.length
+            ) {
+
+                finalizarEvaluacion();
+
+                return;
+
+            }
+
+
+            mostrarPregunta();
+
+        }
+
+
+
+        /* =================================================
+           FINALIZAR
+        ================================================= */
+
+        async function finalizarEvaluacion() {
+
+
+            barra.style.width =
+                "100%";
+
+
+            const calificacion =
+                Math.round(
+                    (
+                        respuestasCorrectas
+                        / preguntas.length
+                    ) * 100
+                );
+
+
+            const datos =
+                new FormData(
+                    form
+                );
+
+
+            datos.append(
+                "resultado",
+                calificacion
+            );
+
+
+            try {
+
+
+                const respuesta =
+                    await fetch(
+                        form.action,
+                        {
+                            method: "POST",
+                            body: datos,
+                            credentials: "same-origin"
+                        }
+                    );
+
+
+                const datosRespuesta =
+                    await respuesta.json();
+
+
+                if (
+                    !respuesta.ok
+                    || !datosRespuesta.ok
+                ) {
+
+                    return;
+
+                }
+
+
+                contenido.style.display =
+                    "none";
+
+
+                resultado.classList.add(
+                    "visible"
+                );
+
+
+                resultadoCalificacion.textContent =
+                    calificacion + "%";
+
+
+                if (calificacion === 100) {
+
+
+                    resultadoTitulo.textContent =
+                        `¡Lo lograste, ${nombreAlumno}!`;
+
+
+                    resultadoMensaje.textContent =
+                        "Completaste la evaluación. "
+                        + "¡Excelente trabajo!";
+
+
+                    botonRepetir.style.display =
+                        "none";
+
+
+                    botonContinuar.style.display =
+                        "flex";
+
+
+                }
+
+
+                else {
+
+
+                    resultadoTitulo.textContent =
+                        `¡Buen intento, ${nombreAlumno}!`;
+
+
+                    if (calificacion >= 60) {
+
+
+                        resultadoMensaje.textContent =
+                            "Te faltó muy poquito. "
+                            + "Inténtalo otra vez, "
+                            + "¡tú puedes!";
+
+
+                    }
+
+
+                    else {
+
+
+                        resultadoMensaje.textContent =
+                            "Ya empezaste a aprenderlo. "
+                            + "Vamos otra vez, "
+                            + "¡tú puedes!";
+
+                    }
+
+
+                    botonRepetir.style.display =
+                        "flex";
+
+
+                    botonContinuar.style.display =
+                        "none";
+
+
+                }
+
+
+            }
+
+            catch (error) {
+
+
+                console.error(
+                    "No se pudo guardar la evaluación.",
+                    error
+                );
+
+
+            }
+
+        }
+
+
+
+        /* =================================================
+           REPETIR
+        ================================================= */
+
+        botonRepetir.addEventListener(
+            "click",
+            function () {
+
+
+                preguntaActual = 0;
+
+                respuestasCorrectas = 0;
+
+
+                resultado.classList.remove(
+                    "visible"
+                );
+
+
+                contenido.style.display =
+                    "block";
+
+
+                mostrarPregunta();
+
+            }
+        );
+
+
+
+        /* =================================================
+           INICIO
+        ================================================= */
+
+        mostrarPregunta();
+
+
+    </script>
+
+
+</body>
+
+</html>

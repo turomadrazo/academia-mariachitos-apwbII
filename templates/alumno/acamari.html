@@ -1,0 +1,610 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Acamari
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/alumno.css' %}?v=2"
+    >
+
+</head>
+
+
+<body class="acamari-body">
+
+
+    <header class="acamari-header">
+
+        <div class="acamari-logo">
+
+            <span>
+                Academia
+            </span>
+
+            <strong>
+                Mariachitos
+            </strong>
+
+        </div>
+
+
+        <div class="acamari-perfil">
+
+            <div class="acamari-avatar">
+                🙂
+            </div>
+
+
+            <div class="acamari-info">
+
+                <strong class="acamari-saludo">
+                    ¡Hola, {{ alumno.nombre.split.0 }}!
+                </strong>
+
+
+                <span class="acamari-datos">
+
+                    {% if alumno.grupo %}
+
+                        {{ alumno.grupo.nombre }}
+
+                    {% endif %}
+
+                    {% if alumno.nivel %}
+
+                        · {{ alumno.nivel.nombre }}
+
+                    {% endif %}
+
+                </span>
+
+
+                <div class="acamari-progreso-header">
+
+                    <div class="barra-header">
+
+                        <div
+                            class="barra-header-activa"
+                            style="width: {{ porcentaje }}%;"
+                        >
+                        </div>
+
+                    </div>
+
+
+                    <span class="estrella-header">
+                        ★
+                    </span>
+
+
+                    <strong class="porcentaje-header">
+                        {{ porcentaje }}%
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="acamari-header-acciones">
+
+            {% if alumno.nivel %}
+
+                <div class="badge-nivel">
+                    ★ {{ alumno.nivel.nombre }}
+                </div>
+
+            {% endif %}
+
+
+            <button
+                type="button"
+                class="boton-ajustes"
+            >
+                ⚙ Ajustes
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <main class="acamari-main">
+
+
+        <section class="titulo-modulos">
+
+            <h1>
+                Mis módulos
+            </h1>
+
+        </section>
+
+
+
+        <section class="modulos-grid">
+
+
+            {% for modulo in modulos %}
+
+
+                <button
+                    type="button"
+
+                    class="
+                        modulo-boton
+                        modulo-{{ modulo.estado_ui }}
+
+                        {% if forloop.first %}
+                            activo
+                        {% endif %}
+                    "
+
+                    data-modulo="{{ modulo.id }}"
+
+                    {% if not modulo.disponible_ui %}
+                        disabled
+                    {% endif %}
+                >
+
+
+                    <span class="modulo-numero">
+                        {{ modulo.orden }}
+                    </span>
+
+
+                    <div class="modulo-imagen">
+
+                        <span>
+                            ♪
+                        </span>
+
+                    </div>
+
+
+                    <div class="modulo-titulo">
+                        {{ modulo.nombre }}
+                    </div>
+
+
+                    <div class="modulo-estado">
+
+                        {% if modulo.estado_ui == "completado" %}
+
+                            <span>
+                                ✓ Completado
+                            </span>
+
+                        {% elif modulo.estado_ui == "en_progreso" %}
+
+                            <span>
+                                ▶ En proceso
+                            </span>
+
+                        {% else %}
+
+                            <span>
+                                🔒 Bloqueado
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                </button>
+
+
+            {% endfor %}
+
+
+        </section>
+
+
+
+        <section class="zona-modulo">
+
+
+            <div class="modulos-contenido">
+
+
+                {% for modulo in modulos %}
+
+
+                    <div
+                        class="
+                            modulo-panel
+                            {% if forloop.first %}
+                                visible
+                            {% endif %}
+                        "
+
+                        id="modulo-panel-{{ modulo.id }}"
+                    >
+
+
+                        <div class="modulo-personaje">
+
+                            <div class="personaje-placeholder">
+                                ♪
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="modulo-panel-info">
+
+
+                            <div class="modulo-panel-encabezado">
+
+                                <span>
+                                    Módulo {{ modulo.orden }}
+                                </span>
+
+
+                                <h2>
+                                    {{ modulo.nombre }}
+                                </h2>
+
+                            </div>
+
+
+
+                            {% if modulo.secciones_ui %}
+
+
+                                <div class="ruta-contenedor">
+
+
+                                    <div class="ruta-linea">
+                                    </div>
+
+
+                                    <div class="ruta-secciones">
+
+
+                                        {% for seccion in modulo.secciones_ui %}
+
+
+                                            <div
+                                                class="
+                                                    ruta-seccion
+                                                    ruta-seccion-{{ seccion.tipo }}
+                                                "
+                                            >
+
+
+                                                <h3>
+                                                    {{ seccion.nombre }}
+                                                </h3>
+
+
+                                                <div class="ruta-recursos">
+
+
+                                                    {% for recurso in seccion.recursos %}
+
+
+                                                        <div
+                                                            class="
+                                                                ruta-recurso
+                                                                ruta-recurso-{{ recurso.tipo_ui }}
+                                                                ruta-recurso-{{ recurso.estado }}
+                                                            "
+                                                        >
+
+
+                                                            {% if recurso.disponible %}
+
+
+                                                                <a
+                                                                    href="{{ recurso.url }}"
+
+                                                                    {% if not recurso.es_interno %}
+                                                                        target="_blank"
+                                                                    {% endif %}
+
+                                                                    class="ruta-recurso-enlace"
+                                                                >
+
+
+                                                                    <span class="ruta-recurso-icono">
+
+                                                                        {% if recurso.estado == "completado" %}
+
+                                                                            ✓
+
+                                                                        {% else %}
+
+                                                                            {{ recurso.icono }}
+
+                                                                        {% endif %}
+
+                                                                    </span>
+
+
+                                                                </a>
+
+
+                                                            {% else %}
+
+
+                                                                <div class="ruta-recurso-enlace bloqueado">
+
+
+                                                                    <span class="ruta-recurso-icono">
+                                                                        🔒
+                                                                    </span>
+
+
+                                                                </div>
+
+
+                                                            {% endif %}
+
+
+                                                            <span class="ruta-recurso-titulo">
+
+                                                                {{ recurso.titulo }}
+
+                                                            </span>
+
+
+                                                        </div>
+
+
+                                                    {% endfor %}
+
+
+                                                </div>
+
+
+                                            </div>
+
+
+                                        {% endfor %}
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                            {% else %}
+
+
+                                <div class="sin-recursos">
+                                    Próximamente
+                                </div>
+
+
+                            {% endif %}
+
+
+
+                        </div>
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+
+            <button
+                type="button"
+                class="laboratorio-musical"
+                id="laboratorio-musical"
+            >
+
+
+                <span class="laboratorio-icono">
+                    ⚗
+                </span>
+
+
+                <strong>
+                    Laboratorio
+                </strong>
+
+
+                <span>
+                    Musical
+                </span>
+
+
+            </button>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <div
+        class="laboratorio-mensaje"
+        id="laboratorio-mensaje"
+    >
+
+        <div class="laboratorio-mensaje-contenido">
+
+            <button
+                type="button"
+                class="laboratorio-cerrar"
+                id="laboratorio-cerrar"
+            >
+                ×
+            </button>
+
+
+            <div class="laboratorio-mensaje-icono">
+                ⚗
+            </div>
+
+
+            <strong>
+                Laboratorio Musical
+            </strong>
+
+
+            <span>
+                Próximamente
+            </span>
+
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        const botonesModulo = document.querySelectorAll(
+            "[data-modulo]"
+        );
+
+        const panelesModulo = document.querySelectorAll(
+            ".modulo-panel"
+        );
+
+
+        botonesModulo.forEach((boton) => {
+
+            boton.addEventListener("click", () => {
+
+                if (boton.disabled) {
+                    return;
+                }
+
+
+                const moduloId = boton.dataset.modulo;
+
+
+                botonesModulo.forEach((otroBoton) => {
+
+                    otroBoton.classList.remove(
+                        "activo"
+                    );
+
+                });
+
+
+                panelesModulo.forEach((panel) => {
+
+                    panel.classList.remove(
+                        "visible"
+                    );
+
+                });
+
+
+                boton.classList.add(
+                    "activo"
+                );
+
+
+                const panelActivo = document.getElementById(
+                    "modulo-panel-" + moduloId
+                );
+
+
+                if (panelActivo) {
+
+                    panelActivo.classList.add(
+                        "visible"
+                    );
+
+                }
+
+            });
+
+        });
+
+
+
+        const botonLaboratorio = document.getElementById(
+            "laboratorio-musical"
+        );
+
+        const mensajeLaboratorio = document.getElementById(
+            "laboratorio-mensaje"
+        );
+
+        const cerrarLaboratorio = document.getElementById(
+            "laboratorio-cerrar"
+        );
+
+
+        botonLaboratorio.addEventListener(
+            "click",
+            () => {
+
+                mensajeLaboratorio.classList.add(
+                    "visible"
+                );
+
+            }
+        );
+
+
+        cerrarLaboratorio.addEventListener(
+            "click",
+            () => {
+
+                mensajeLaboratorio.classList.remove(
+                    "visible"
+                );
+
+            }
+        );
+
+
+        mensajeLaboratorio.addEventListener(
+            "click",
+            (event) => {
+
+                if (
+                    event.target === mensajeLaboratorio
+                ) {
+
+                    mensajeLaboratorio.classList.remove(
+                        "visible"
+                    );
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>
