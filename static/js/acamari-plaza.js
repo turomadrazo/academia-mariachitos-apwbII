@@ -53,6 +53,7 @@ cards.forEach(card => {
     lowerSection.classList.remove('panel-cerrando');
     lowerSection.inert = false;
     activeModule = card;
+    playModuleChime();
     cards.forEach(other => {
       const selected = other === card;
       other.classList.toggle('activa', selected);
@@ -100,3 +101,48 @@ document.addEventListener('click', event => {
 reduceMotion.addEventListener('change', event => {
   if (event.matches) document.getAnimations().forEach(animation => animation.cancel());
 });
+
+// Campanita breve, creada localmente: solo suena al abrir un módulo.
+let soundEnabled = true;
+try { soundEnabled = localStorage.getItem('acamari-module-sound') !== 'off'; } catch (_) {}
+let chimeContext = null;
+let lastChime = 0;
+const soundToggle = document.querySelector('[data-sound-toggle]');
+function updateSoundToggle() {
+  if (!soundToggle) return;
+  soundToggle.textContent = soundEnabled ? '♫ Sonido suave: activado' : '♫ Sonido suave: desactivado';
+  soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+}
+updateSoundToggle();
+soundToggle?.addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  try { localStorage.setItem('acamari-module-sound', soundEnabled ? 'on' : 'off'); } catch (_) {}
+  updateSoundToggle();
+});
+async function playModuleChime() {
+  if (!soundEnabled || performance.now() - lastChime < 400) return;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+  lastChime = performance.now();
+  try {
+    chimeContext ||= new AudioContextClass();
+    if (chimeContext.state === 'suspended') await chimeContext.resume();
+    if (!soundEnabled || !activeModule || chimeContext.state !== 'running') return;
+    const now = chimeContext.currentTime;
+    [523.25, 783.99].forEach((frequency, index) => {
+      const oscillator = chimeContext.createOscillator();
+      const envelope = chimeContext.createGain();
+      const start = now + index * .075;
+      oscillator.type = 'sine';
+      oscillator.frequency.value = frequency;
+      envelope.gain.setValueAtTime(0, start);
+      envelope.gain.linearRampToValueAtTime(.018, start + .012);
+      envelope.gain.exponentialRampToValueAtTime(.0001, start + .28);
+      oscillator.connect(envelope);
+      envelope.connect(chimeContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + .3);
+      oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
+    });
+  } catch (_) { /* El módulo sigue funcionando si el navegador bloquea audio. */ }
+}

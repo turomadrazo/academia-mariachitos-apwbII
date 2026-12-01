@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis módulos · Academia Mariachitos</title>
-<link rel="stylesheet" href="{% static 'css/acamari-plaza.css' %}?v=9">
-<script src="{% static 'js/acamari-plaza.js' %}?v=9" defer></script>
+<link rel="stylesheet" href="{% static 'css/acamari-plaza.css' %}?v=10">
+<script src="{% static 'js/acamari-plaza.js' %}?v=10" defer></script>
 <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon-am.svg' %}">
 </head>
 <body>
@@ -44,5 +44,5 @@
 <p class="pie"><span aria-hidden="true">♫</span> Formando mariachitos para la vida <span aria-hidden="true">♫</span></p>
 </main>
 <dialog id="laboratorio" aria-labelledby="titulo-lab"><button class="cerrar" aria-label="Cerrar" data-close>×</button><span class="dialog-icono">♫</span><h2 id="titulo-lab">Laboratorio Musical</h2><p>Estamos afinando los últimos detalles.<br>¡Pronto podrás explorar aquí!</p><button class="boton-dialog" data-close>Seguir aprendiendo</button></dialog>
-<dialog id="ajustes" aria-labelledby="titulo-ajustes"><button class="cerrar" aria-label="Cerrar" data-close>×</button><h2 id="titulo-ajustes">Tu espacio musical</h2><p>{{ alumno.nombre }}{% if alumno.nivel %}<br>{{ alumno.nivel.nombre }}{% endif %}</p><a class="boton-dialog" href="{% url 'alumno_logout' %}">Cerrar sesión</a></dialog>
+<dialog id="ajustes" aria-labelledby="titulo-ajustes"><button class="cerrar" aria-label="Cerrar" data-close>×</button><h2 id="titulo-ajustes">Tu espacio musical</h2><p>{{ alumno.nombre }}{% if alumno.nivel %}<br>{{ alumno.nivel.nombre }}{% endif %}</p><button type="button" class="sonido-ajuste" data-sound-toggle aria-pressed="true">♫ Sonido suave: activado</button><a class="boton-dialog" href="{% url 'alumno_logout' %}">Cerrar sesión</a></dialog>
 </body></html>

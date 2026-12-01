@@ -86,3 +86,5 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .cerrar-actividades{position:absolute;top:12px;right:13px;z-index:3;display:grid;place-items:center;width:44px;height:44px;padding:0;border:2px solid #fff;border-radius:50%;background:#fff0d2;color:#754524;font-size:30px;line-height:1;box-shadow:0 3px 8px #49311f19;transition:background .2s ease}
 .cerrar-actividades:hover{background:#ffda91}
 @media(max-width:560px){.panel{padding-top:60px}.cerrar-actividades{top:10px;right:10px}}
+
+.sonido-ajuste{display:block;margin:20px auto;border:2px solid #f0d2a7;border-radius:14px;background:#fff3d8;color:#684427;padding:12px 16px;font-size:14px;font-weight:800}
