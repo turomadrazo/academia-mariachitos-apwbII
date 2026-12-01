@@ -9,6 +9,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from escuela.models import Profesor, Alumno, Grupo, Nivel
+from escuela.avatares import AVATARES_INICIALES
 from contenido.models import Modulo, Recurso
 from progreso.models import Progreso
 
@@ -609,6 +610,8 @@ def acamari(request):
 
 
     contexto = {
+        "avatares": AVATARES_INICIALES,
+        "avatar_actual": next((a for a in AVATARES_INICIALES if a["id"] == alumno.avatar), AVATARES_INICIALES[0]),
 
         "alumno":
             alumno,
@@ -2145,3 +2148,14 @@ def admin_alumnos(request):
         "admin_panel/alumnos.html",
         contexto
     )
+
+@alumno_required
+@require_POST
+def alumno_avatar(request):
+    avatar_id = request.POST.get("avatar", "")
+    if avatar_id not in {avatar["id"] for avatar in AVATARES_INICIALES}:
+        return JsonResponse({"error": "Elige uno de los avatares disponibles."}, status=400)
+    # Solo modifica al alumno autenticado, nunca un ID enviado por el cliente.
+    request.alumno.avatar = avatar_id
+    request.alumno.save(update_fields=["avatar"])
+    return redirect("acamari")

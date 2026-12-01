@@ -7,6 +7,7 @@ from progreso import views as progreso_views
 
 
 urlpatterns = [
+    path("acamari/avatar/", views.alumno_avatar, name="alumno_avatar"),
 
     # =====================================================
     # ALUMNO
