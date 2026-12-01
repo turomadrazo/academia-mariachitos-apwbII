@@ -72,3 +72,12 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .panel{background:rgba(255,255,255,.86);border-color:rgba(255,255,255,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);scroll-margin-top:24px;box-shadow:0 9px 0 #72563112,0 18px 38px #50321426}
 .encabezado-panel h2:focus{outline:none}
 @media(max-width:560px){.panel{scroll-margin-top:14px}}
+
+/* Dos filas de tres para dar presencia al selector de módulos. */
+.modulos{grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px;gap:25px 24px;margin-top:30px;margin-bottom:30px}
+.retrato{height:200px}
+.titulo-modulo{min-height:68px;font-size:20px}
+.actividades-abiertas .modulos{max-width:760px;gap:18px 16px;margin-top:20px;margin-bottom:24px}
+.actividades-abiertas .retrato{height:65px}
+@media(max-width:850px){.modulos{max-width:760px;gap:22px 18px}.retrato{height:175px}.titulo-modulo{font-size:18px}.actividades-abiertas .modulos{max-width:600px}}
+@media(max-width:560px){.modulos{gap:18px 10px;margin-top:24px}.retrato{height:108px}.titulo-modulo{font-size:12px;min-height:63px}.actividades-abiertas .modulos{max-width:330px;gap:12px 9px}.actividades-abiertas .retrato{height:54px}}
