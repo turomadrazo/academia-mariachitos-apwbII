@@ -1,9 +1,13 @@
 const cards = [...document.querySelectorAll('[data-modulo]')];
 const lowerSection = document.querySelector('.zona-inferior');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let activeModule = null;
+let closingAnimation = null;
 function closeActivities() {
   if (!lowerSection) return;
-  lowerSection.hidden = true;
+  if (!activeModule) return;
+  const height = lowerSection.getBoundingClientRect().height;
+  lowerSection.inert = true;
   document.body.classList.remove('actividades-abiertas');
   cards.forEach(card => {
     card.classList.remove('activa');
@@ -13,6 +17,23 @@ function closeActivities() {
   const previous = activeModule;
   activeModule = null;
   previous?.focus({ preventScroll: true });
+  if (reduceMotion.matches || !lowerSection.animate) {
+    lowerSection.hidden = true;
+    return;
+  }
+  const animation = lowerSection.animate([
+    { height: `${height}px`, opacity: 1, transform: 'translateY(0)' },
+    { height: '0px', opacity: 0, transform: 'translateY(-12px)' }
+  ], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
+  closingAnimation = animation;
+  lowerSection.classList.add('panel-cerrando');
+  const finish = () => {
+    if (closingAnimation !== animation) return;
+    lowerSection.hidden = true;
+    lowerSection.classList.remove('panel-cerrando');
+    closingAnimation = null;
+  };
+  animation.finished.then(finish, finish);
 }
 if (lowerSection) lowerSection.hidden = true;
 cards.forEach(card => {
@@ -22,6 +43,13 @@ cards.forEach(card => {
   card.addEventListener('click', () => {
     if (card.disabled || !lowerSection) return;
     if (activeModule === card) { closeActivities(); return; }
+    if (closingAnimation) {
+      const previousAnimation = closingAnimation;
+      closingAnimation = null;
+      previousAnimation.cancel();
+    }
+    lowerSection.classList.remove('panel-cerrando');
+    lowerSection.inert = false;
     activeModule = card;
     cards.forEach(other => {
       const selected = other === card;
@@ -45,7 +73,6 @@ document.querySelectorAll('dialog').forEach(dialog => {
 });
 
 // Respuesta al toque y al teclado sin cambiar la acción del control.
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const bounces = new WeakMap();
 document.addEventListener('click', event => {
   const control = event.target.closest('button:not(:disabled), a.recurso[href], a.boton-dialog');

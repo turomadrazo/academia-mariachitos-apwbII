@@ -57,3 +57,13 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .volver-modulos:hover{background:#ffe29c}
 @media(max-width:560px){.actividades-abiertas .retrato{height:46px}.actividades-abiertas .titulo-modulo{font-size:10px;min-height:40px}.actividades-abiertas .estado{font-size:9px}.actividades-abiertas .numero{width:26px;height:26px;font-size:14px}.volver-modulos{margin:0 auto 15px}}
 @media(prefers-reduced-motion:reduce){.modulos,.retrato,.titulo-modulo,.estado{transition:none!important}.actividades-abiertas .zona-inferior{animation:none}}
+
+/* Selector compacto también a lo ancho; el cierre conserva la transición. */
+.modulos{width:100%;max-width:1450px;margin-left:auto;margin-right:auto;transition:max-width .42s cubic-bezier(.22,1,.36,1),gap .42s ease,margin .42s ease}
+.actividades-abiertas .modulos{max-width:1000px;gap:12px}
+.actividades-abiertas .tarjeta{border-radius:18px;padding:4px 4px 0}
+.actividades-abiertas .retrato{height:74px;border-radius:12px 12px 0 0}
+.actividades-abiertas .retrato img{width:100%;object-fit:contain}
+.panel-cerrando{overflow:hidden;min-height:0;pointer-events:none}
+@media(max-width:850px){.actividades-abiertas .modulos{max-width:600px;gap:15px 12px}}
+@media(max-width:560px){.actividades-abiertas .modulos{max-width:330px;gap:12px 9px}.actividades-abiertas .retrato{height:54px}}
