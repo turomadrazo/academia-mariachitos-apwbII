@@ -1,11 +1,22 @@
 const cards = [...document.querySelectorAll('[data-modulo]')];
+const lowerSection = document.querySelector('.zona-inferior');
+const firstModule = cards.find(card => card.classList.contains('color-1'));
+if (firstModule && lowerSection) {
+  lowerSection.id = 'zona-actividades';
+  firstModule.setAttribute('aria-controls', firstModule.getAttribute('aria-controls') + ' zona-actividades');
+  firstModule.setAttribute('aria-expanded', 'true');
+}
 cards.forEach(card => card.addEventListener('click', () => {
   if (card.disabled) return;
+  if (lowerSection) {
+    lowerSection.hidden = card === firstModule ? !lowerSection.hidden : false;
+    firstModule?.setAttribute('aria-expanded', String(!lowerSection.hidden));
+  }
   cards.forEach(other => {
     const selected = other === card;
     other.classList.toggle('activa', selected);
     other.setAttribute('aria-pressed', String(selected));
-    document.getElementById(other.getAttribute('aria-controls')).hidden = !selected;
+    document.getElementById(other.getAttribute('aria-controls').split(' ')[0]).hidden = !selected;
   });
 }));
 document.querySelectorAll('[data-dialog]').forEach(button => button.addEventListener('click', () => document.getElementById(button.dataset.dialog).showModal()));
