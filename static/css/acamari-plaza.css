@@ -81,3 +81,8 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .actividades-abiertas .retrato{height:65px}
 @media(max-width:850px){.modulos{max-width:760px;gap:22px 18px}.retrato{height:175px}.titulo-modulo{font-size:18px}.actividades-abiertas .modulos{max-width:600px}}
 @media(max-width:560px){.modulos{gap:18px 10px;margin-top:24px}.retrato{height:108px}.titulo-modulo{font-size:12px;min-height:63px}.actividades-abiertas .modulos{max-width:330px;gap:12px 9px}.actividades-abiertas .retrato{height:54px}}
+
+.panel{position:relative;padding-top:54px}
+.cerrar-actividades{position:absolute;top:12px;right:13px;z-index:3;display:grid;place-items:center;width:44px;height:44px;padding:0;border:2px solid #fff;border-radius:50%;background:#fff0d2;color:#754524;font-size:30px;line-height:1;box-shadow:0 3px 8px #49311f19;transition:background .2s ease}
+.cerrar-actividades:hover{background:#ffda91}
+@media(max-width:560px){.panel{padding-top:60px}.cerrar-actividades{top:10px;right:10px}}
