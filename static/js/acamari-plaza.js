@@ -146,3 +146,16 @@ async function playModuleChime() {
     });
   } catch (_) { /* El módulo sigue funcionando si el navegador bloquea audio. */ }
 }
+
+// Previsualiza el color; cerrar sin guardar restaura la elección de la cuenta.
+const themedHeader = document.querySelector('.cabecera[data-tema]');
+const savedHeaderTheme = themedHeader?.dataset.tema;
+document.querySelectorAll('input[name="color_header"]').forEach(input => {
+  input.addEventListener('change', () => {
+    if (themedHeader && input.checked) themedHeader.dataset.tema = input.value;
+  });
+});
+document.getElementById('ajustes')?.addEventListener('close', () => {
+  if (themedHeader) themedHeader.dataset.tema = savedHeaderTheme;
+  document.querySelectorAll('input[name="color_header"]').forEach(input => { input.checked = input.value === savedHeaderTheme; });
+});

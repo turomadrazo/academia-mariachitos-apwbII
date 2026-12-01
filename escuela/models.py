@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 from .avatares import AVATAR_CHOICES
+from .temas import HEADER_CHOICES
 
 class Profesor(models.Model):
     usuario = models.OneToOneField(
@@ -45,6 +46,7 @@ class Alumno(models.Model):
 
     nombre = models.CharField(max_length=100)
     avatar = models.CharField(max_length=32, choices=AVATAR_CHOICES, default="avatar-01")
+    color_header = models.CharField(max_length=16, choices=HEADER_CHOICES, default="amarillo")
 
     grupo = models.ForeignKey(
         Grupo,

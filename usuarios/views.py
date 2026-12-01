@@ -10,6 +10,7 @@ from django.views.decorators.http import require_POST
 
 from escuela.models import Profesor, Alumno, Grupo, Nivel
 from escuela.avatares import AVATARES_INICIALES
+from escuela.temas import COLORES_HEADER
 from contenido.models import Modulo, Recurso
 from progreso.models import Progreso
 
@@ -611,6 +612,7 @@ def acamari(request):
 
     contexto = {
         "avatares": AVATARES_INICIALES,
+        "colores_header": COLORES_HEADER,
         "avatar_actual": next((a for a in AVATARES_INICIALES if a["id"] == alumno.avatar), AVATARES_INICIALES[0]),
 
         "alumno":
@@ -2155,7 +2157,11 @@ def alumno_avatar(request):
     avatar_id = request.POST.get("avatar", "")
     if avatar_id not in {avatar["id"] for avatar in AVATARES_INICIALES}:
         return JsonResponse({"error": "Elige uno de los avatares disponibles."}, status=400)
+    color = request.POST.get("color_header", request.alumno.color_header)
+    if color not in {color["id"] for color in COLORES_HEADER}:
+        return JsonResponse({"error": "Elige uno de los colores disponibles."}, status=400)
     # Solo modifica al alumno autenticado, nunca un ID enviado por el cliente.
     request.alumno.avatar = avatar_id
-    request.alumno.save(update_fields=["avatar"])
+    request.alumno.color_header = color
+    request.alumno.save(update_fields=["avatar", "color_header"])
     return redirect("acamari")
