@@ -38,3 +38,22 @@
 }
 @media(max-width:850px){.notas{display:flex;right:20px;bottom:7px;font-size:23px;gap:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+
+/* Fondo independiente de la altura del contenido y selector retráctil. */
+html{min-height:100%;scrollbar-gutter:stable}
+body{min-height:100vh;background:#f7e7b4;isolation:isolate;overflow-anchor:none}
+body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:#f7e7b4 url('../img/guias/plaza.png') center center/cover no-repeat}
+.modulos{transition:gap .35s ease,margin .35s ease;align-items:start}
+.retrato{transition:height .35s ease,opacity .35s ease}
+.titulo-modulo{transition:min-height .35s ease,padding .35s ease,font-size .35s ease}
+.estado{transition:padding .35s ease,font-size .35s ease}
+.actividades-abiertas .modulos{margin-bottom:22px}
+.actividades-abiertas .retrato{height:64px}
+.actividades-abiertas .titulo-modulo{min-height:48px;padding:8px 5px;font-size:13px}
+.actividades-abiertas .estado{padding:7px 0;font-size:11px}
+.actividades-abiertas .numero{width:32px;height:32px;font-size:18px;border-width:3px}
+.actividades-abiertas .zona-inferior{align-items:start;animation:panel-aparece .35s ease-out both}
+.volver-modulos{display:block;border:0;border-radius:12px;background:#fff0cf;color:#6b472b;padding:10px 14px;margin:0 0 15px;font-size:13px;font-weight:800}
+.volver-modulos:hover{background:#ffe29c}
+@media(max-width:560px){.actividades-abiertas .retrato{height:46px}.actividades-abiertas .titulo-modulo{font-size:10px;min-height:40px}.actividades-abiertas .estado{font-size:9px}.actividades-abiertas .numero{width:26px;height:26px;font-size:14px}.volver-modulos{margin:0 auto 15px}}
+@media(prefers-reduced-motion:reduce){.modulos,.retrato,.titulo-modulo,.estado{transition:none!important}.actividades-abiertas .zona-inferior{animation:none}}
