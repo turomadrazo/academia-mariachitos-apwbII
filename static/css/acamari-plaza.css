@@ -14,3 +14,27 @@
 
 /* Logotipo original de Academia Mariachitos. */
 .marca{width:min(230px,100%);letter-spacing:normal}.marca img{display:block;width:100%;height:auto;object-fit:contain}
+
+/* Los módulos bloqueados se distinguen sin depender solo del candado. */
+.tarjeta:disabled{--color:#97949b;--light:#eeedf0;--dark:#66616c;box-shadow:0 6px 0 #73512a10,0 6px 16px #6e4c1f12}
+.tarjeta:disabled .retrato img{filter:grayscale(1);opacity:.72}
+.tarjeta:disabled .titulo-modulo{background:#e6e4e8;color:#68636d}
+.tarjeta:disabled .numero{background:#97949b}
+.tarjeta:disabled .estado{background:#f5f4f6;color:#756f7a}
+.notas{pointer-events:none;display:flex;gap:18px;letter-spacing:0}
+.notas span{display:inline-block;transform-origin:50% 75%}
+.notas span:nth-child(1){color:#278da9}
+.notas span:nth-child(2){color:#d66b21}
+.notas span:nth-child(3){color:#8554a3}
+@media(prefers-reduced-motion:no-preference){
+ .notas span{animation:nota-baila 2.4s ease-in-out 2}
+ .notas span:nth-child(2){animation-direction:reverse}
+ .notas span:nth-child(3){animation-duration:2.1s}
+ .tarjeta:not(:disabled):hover .retrato img{transform:translateY(-3px) rotate(-2deg);transition:transform .2s ease}
+ .panel:not([hidden]){animation:panel-aparece .35s ease-out both}
+ dialog[open]{animation:panel-aparece .25s ease-out both}
+ @keyframes nota-baila{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(13deg)}}
+ @keyframes panel-aparece{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:850px){.notas{display:flex;right:20px;bottom:7px;font-size:23px;gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}

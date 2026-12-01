@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis módulos · Academia Mariachitos</title>
-<link rel="stylesheet" href="{% static 'css/acamari-plaza.css' %}?v=3">
-<script src="{% static 'js/acamari-plaza.js' %}?v=2" defer></script>
+<link rel="stylesheet" href="{% static 'css/acamari-plaza.css' %}?v=4">
+<script src="{% static 'js/acamari-plaza.js' %}?v=3" defer></script>
 </head>
 <body>
 <a class="saltar" href="#mis-modulos">Ir a mis módulos</a>
@@ -13,7 +13,7 @@
 <a class="marca" href="{% url 'acamari' %}" aria-label="Academia Mariachitos, inicio"><img src="{% static 'img/logotipo-academia-mariachitos.png' %}" alt="Academia Mariachitos" width="469" height="130"></a>
 <div class="perfil"><div class="avatar"><img src="{% static 'img/guias/avatar.svg' %}" alt="Tonito"></div><div class="perfil-info"><h1>¡Hola, {{ alumno.nombre.split.0 }}!</h1><p>{% if alumno.grupo %}{{ alumno.grupo.nombre }}{% endif %}{% if alumno.nivel %} · {{ alumno.nivel.nombre }}{% endif %}</p><div class="avance"><div class="barra" role="progressbar" aria-label="Avance del nivel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ porcentaje }}"><span style="width:{{ porcentaje }}%"></span></div><span class="estrella" aria-hidden="true">★</span><strong>{{ porcentaje }}%</strong></div></div></div>
 <div class="acciones">{% if alumno.nivel %}<span class="insignia">⭐ {{ alumno.nivel.nombre }}</span>{% endif %}<button class="ajustes" data-dialog="ajustes">⚙ Ajustes</button></div>
-<div class="notas" aria-hidden="true">♪ <span>♫</span> ♩</div>
+<div class="notas" aria-hidden="true"><span>♪</span><span>♫</span><span>♩</span></div>
 </header>
 <main id="mis-modulos">
 <div class="titulo"><p>TU AVENTURA MUSICAL</p><h2><span aria-hidden="true">✦</span> Mis módulos <span aria-hidden="true">✦</span></h2></div>
