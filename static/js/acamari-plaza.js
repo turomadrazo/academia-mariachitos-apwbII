@@ -3,9 +3,11 @@ const lowerSection = document.querySelector('.zona-inferior');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let activeModule = null;
 let closingAnimation = null;
+let contentFocusFrame = null;
 function closeActivities() {
   if (!lowerSection) return;
   if (!activeModule) return;
+  if (contentFocusFrame !== null) cancelAnimationFrame(contentFocusFrame);
   const height = lowerSection.getBoundingClientRect().height;
   lowerSection.inert = true;
   document.body.classList.remove('actividades-abiertas');
@@ -60,6 +62,15 @@ cards.forEach(card => {
     });
     lowerSection.hidden = false;
     document.body.classList.add('actividades-abiertas');
+    if (contentFocusFrame !== null) cancelAnimationFrame(contentFocusFrame);
+    contentFocusFrame = requestAnimationFrame(() => {
+      contentFocusFrame = null;
+      if (activeModule !== card) return;
+      const panel = document.getElementById(card.getAttribute('aria-controls'));
+      const heading = panel.querySelector('h2');
+      heading?.focus({ preventScroll: true });
+      panel.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth', block: 'start' });
+    });
   });
 });
 document.querySelectorAll('[data-close-activities]').forEach(button => button.addEventListener('click', closeActivities));

@@ -67,3 +67,8 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .panel-cerrando{overflow:hidden;min-height:0;pointer-events:none}
 @media(max-width:850px){.actividades-abiertas .modulos{max-width:600px;gap:15px 12px}}
 @media(max-width:560px){.actividades-abiertas .modulos{max-width:330px;gap:12px 9px}.actividades-abiertas .retrato{height:54px}}
+
+/* Profundidad del panel y llegada al contenido seleccionado. */
+.panel{background:rgba(255,255,255,.86);border-color:rgba(255,255,255,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);scroll-margin-top:24px;box-shadow:0 9px 0 #72563112,0 18px 38px #50321426}
+.encabezado-panel h2:focus{outline:none}
+@media(max-width:560px){.panel{scroll-margin-top:14px}}
