@@ -159,3 +159,29 @@ document.getElementById('ajustes')?.addEventListener('close', () => {
   if (themedHeader) themedHeader.dataset.tema = savedHeaderTheme;
   document.querySelectorAll('input[name="color_header"]').forEach(input => { input.checked = input.value === savedHeaderTheme; });
 });
+
+// Mantiene la trayectoria a la altura real del encabezado, también en móvil.
+const notesHeader = document.querySelector('.cabecera');
+if (notesHeader) {
+  const sizeNotes = () => notesHeader.style.setProperty('--header-height', `${notesHeader.offsetHeight}px`);
+  sizeNotes();
+  if ('ResizeObserver' in window) new ResizeObserver(sizeNotes).observe(notesHeader);
+  else window.addEventListener('resize', sizeNotes);
+}
+let notesEnabled = true;
+try { notesEnabled = localStorage.getItem('acamari-moving-notes') !== 'off'; } catch (_) {}
+const notesToggle = document.querySelector('[data-notes-toggle]');
+function updateNotesToggle() {
+  document.body.classList.toggle('notas-pausadas', !notesEnabled);
+  if (!notesToggle) return;
+  notesToggle.disabled = reduceMotion.matches;
+  notesToggle.setAttribute('aria-pressed', String(notesEnabled && !reduceMotion.matches));
+  notesToggle.textContent = reduceMotion.matches ? '♫ Movimiento reducido por tu dispositivo' : notesEnabled ? '♫ Notas en movimiento: activadas' : '♫ Notas en movimiento: pausadas';
+}
+updateNotesToggle();
+notesToggle?.addEventListener('click', () => {
+  notesEnabled = !notesEnabled;
+  try { localStorage.setItem('acamari-moving-notes', notesEnabled ? 'on' : 'off'); } catch (_) {}
+  updateNotesToggle();
+});
+reduceMotion.addEventListener('change', updateNotesToggle);

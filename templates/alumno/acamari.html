@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis módulos · Academia Mariachitos</title>
-<link rel="stylesheet" href="{% static 'css/acamari-plaza.css' %}?v=12">
-<script src="{% static 'js/acamari-plaza.js' %}?v=12" defer></script>
+<link rel="stylesheet" href="{% static 'css/acamari-plaza.css' %}?v=13">
+<script src="{% static 'js/acamari-plaza.js' %}?v=13" defer></script>
 <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon-am.svg' %}">
 </head>
 <body>
@@ -14,7 +14,7 @@
 <a class="marca" href="{% url 'acamari' %}" aria-label="Academia Mariachitos, inicio"><img src="{% static 'img/logotipo-academia-mariachitos.png' %}" alt="Academia Mariachitos" width="469" height="130"></a>
 <div class="perfil"><div class="avatar"><img src="{% static avatar_actual.imagen %}" alt="{{ avatar_actual.nombre }}"></div><div class="perfil-info"><h1>¡Hola, {{ alumno.nombre.split.0 }}!</h1><p>{% if alumno.grupo %}{{ alumno.grupo.nombre }}{% endif %}{% if alumno.nivel %} · {{ alumno.nivel.nombre }}{% endif %}</p><div class="avance"><div class="barra" role="progressbar" aria-label="Avance del nivel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ porcentaje }}"><span style="width:{{ porcentaje }}%"></span></div><span class="estrella" aria-hidden="true">★</span><strong>{{ porcentaje }}%</strong></div></div></div>
 <div class="acciones"><button class="ajustes" data-dialog="ajustes">⚙ Ajustes</button></div>
-<div class="notas" aria-hidden="true"><span>♪</span><span>♫</span><span>♩</span></div>
+<div class="notas" aria-hidden="true"><span>♪</span><span>♫</span><span>♩</span><span>♬</span><span>♪</span><span>♩</span><span>♫</span><span>♪</span><span>♬</span><span>♩</span><span>♫</span><span>♪</span></div>
 </header>
 <main id="mis-modulos">
 <div class="titulo"><p>TU AVENTURA MUSICAL</p><h2><span aria-hidden="true">✦</span> Mis módulos <span aria-hidden="true">✦</span></h2></div>
@@ -46,5 +46,5 @@
 <dialog id="laboratorio" aria-labelledby="titulo-lab"><button class="cerrar" aria-label="Cerrar" data-close>×</button><span class="dialog-icono">♫</span><h2 id="titulo-lab">Laboratorio Musical</h2><p>Estamos afinando los últimos detalles.<br>¡Pronto podrás explorar aquí!</p><button class="boton-dialog" data-close>Seguir aprendiendo</button></dialog>
 <dialog id="ajustes" aria-labelledby="titulo-ajustes"><button class="cerrar" aria-label="Cerrar" data-close>×</button><h2 id="titulo-ajustes">Tu espacio musical</h2><p>{{ alumno.nombre }}{% if alumno.nivel %}<br>{{ alumno.nivel.nombre }}{% endif %}</p><form class="avatar-form" method="post" action="{% url 'alumno_avatar' %}">{% csrf_token %}
 <fieldset><legend>Elige tu mariachito</legend><div class="avatar-opciones">{% for avatar in avatares %}<label class="avatar-opcion"><input type="radio" name="avatar" value="{{ avatar.id }}" {% if alumno.avatar == avatar.id %}checked{% endif %} required><span><img src="{% static avatar.imagen %}" alt=""><strong>{{ avatar.nombre }}</strong></span></label>{% endfor %}</div></fieldset><fieldset class="color-form"><legend>Color de tu encabezado</legend><div class="color-opciones">{% for color in colores_header %}<label class="color-opcion"><input type="radio" name="color_header" value="{{ color.id }}" {% if alumno.color_header == color.id %}checked{% endif %} required><span class="muestra-color muestra-{{ color.id }}"><span aria-hidden="true">✓</span></span><strong>{{ color.nombre }}</strong></label>{% endfor %}</div></fieldset><button type="submit" class="guardar-avatar">Guardar mis ajustes</button></form>
-<button type="button" class="sonido-ajuste" data-sound-toggle aria-pressed="true">♫ Sonido suave: activado</button><a class="boton-dialog" href="{% url 'alumno_logout' %}">Cerrar sesión</a></dialog>
+<button type="button" class="sonido-ajuste" data-notes-toggle aria-pressed="true">♫ Notas en movimiento: activadas</button><button type="button" class="sonido-ajuste" data-sound-toggle aria-pressed="true">♫ Sonido suave: activado</button><a class="boton-dialog" href="{% url 'alumno_logout' %}">Cerrar sesión</a></dialog>
 </body></html>
