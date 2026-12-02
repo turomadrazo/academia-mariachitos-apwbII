@@ -378,10 +378,12 @@
     </style>
 
 <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon-am.svg' %}">
+<link rel="stylesheet" href="{% static 'css/actividad-escenario.css' %}?v=1">
 </head>
 
 
 <body>
+{% include "alumno/recurso_barra.html" %}
 
 
     <main class="juego-pagina">
@@ -392,51 +394,6 @@
 
             <!-- ==========================================
                  ENCABEZADO
-            =========================================== -->
-
-            <div class="juego-superior">
-
-
-                <a
-                    href="{% url 'acamari' %}"
-                    class="juego-volver"
-                >
-                    ←
-                </a>
-
-
-                <div class="juego-titulo">
-
-
-                    {% if recurso.orden == 3 %}
-
-                        <h1>
-                            ¿Suena o no suena?
-                        </h1>
-
-                    {% else %}
-
-                        <h1>
-                            ¿Fuerte o suave?
-                        </h1>
-
-                    {% endif %}
-
-
-                    <p>
-                        {{ recurso.modulo.nombre }}
-                    </p>
-
-
-                </div>
-
-
-            </div>
-
-
-
-            <!-- ==========================================
-                 JUEGO
             =========================================== -->
 
             <section
