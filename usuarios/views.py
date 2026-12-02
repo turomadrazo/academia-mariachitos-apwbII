@@ -734,7 +734,7 @@ def alumno_recurso(request, recurso_id):
 
         return render(
             request,
-            "alumno/juego_sonido.html",
+            "alumno/juego_todo_suena.html" if recurso.orden == 3 and recurso.modulo.orden == 1 else "alumno/juego_sonido.html",
             contexto
         )
 
