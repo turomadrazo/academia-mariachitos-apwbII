@@ -133,3 +133,6 @@ body.notas-pausadas .notas span{animation-play-state:paused}
 .mariposa-alas{transform-origin:32px 32px}
 @media(prefers-reduced-motion:no-preference){.mariposa-volando .mariposa-alas{animation:aleteo-mariposa .65s ease-in-out infinite alternate}@keyframes aleteo-mariposa{from{transform:scaleX(1)}to{transform:scaleX(.35)}}}
 @media(prefers-reduced-motion:reduce){.mariposa-capa{display:none}}
+
+/* Ilustraciones a todo el ancho, como portadas de los módulos. */
+body:not(.actividades-abiertas) .tarjeta .retrato img{object-fit:cover;object-position:center}
