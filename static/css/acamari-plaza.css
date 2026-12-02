@@ -124,3 +124,12 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 }
 body.notas-pausadas .notas span{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.notas{display:none}}
+
+/* Decoración ligera: siempre detrás de las tarjetas y fuera de la interacción. */
+.cabecera{z-index:2}main{position:relative;z-index:1}
+.mariposa-capa{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.mariposa-musical{position:absolute;top:0;left:0;width:42px;height:42px;opacity:0;pointer-events:none}
+.mariposa-musical svg{display:block;width:100%;height:100%;overflow:visible}
+.mariposa-alas{transform-origin:32px 32px}
+@media(prefers-reduced-motion:no-preference){.mariposa-volando .mariposa-alas{animation:aleteo-mariposa .65s ease-in-out infinite alternate}@keyframes aleteo-mariposa{from{transform:scaleX(1)}to{transform:scaleX(.35)}}}
+@media(prefers-reduced-motion:reduce){.mariposa-capa{display:none}}

@@ -185,3 +185,77 @@ notesToggle?.addEventListener('click', () => {
   updateNotesToggle();
 });
 reduceMotion.addEventListener('change', updateNotesToggle);
+
+// Una sola mariposa y un temporizador: no hay descargas ni bucle de dibujo.
+(() => {
+  const butterfly = document.querySelector('.mariposa-musical');
+  const toggle = document.querySelector('[data-butterfly-toggle]');
+  if (!butterfly || !butterfly.animate) return;
+  let enabled = true;
+  try { enabled = localStorage.getItem('acamari-butterfly') !== 'off'; } catch (_) {}
+  let timer = null;
+  let flight = null;
+  let previousDirection = -1;
+  const random = (min, max) => min + Math.random() * (max - min);
+  const canFly = () => enabled && !reduceMotion.matches && !document.hidden;
+  function updateToggle() {
+    if (!toggle) return;
+    toggle.disabled = reduceMotion.matches;
+    toggle.setAttribute('aria-pressed', String(enabled && !reduceMotion.matches));
+    toggle.textContent = reduceMotion.matches ? '🦋 Movimiento reducido por tu dispositivo' : enabled ? '🦋 Mariposa musical: activada' : '🦋 Mariposa musical: pausada';
+  }
+  function stop() {
+    clearTimeout(timer); timer = null;
+    const old = flight; flight = null;
+    old?.cancel();
+    butterfly.classList.remove('mariposa-volando');
+  }
+  function schedule(delay) {
+    clearTimeout(timer);
+    if (canFly()) timer = setTimeout(fly, delay);
+  }
+  function fly() {
+    timer = null;
+    if (!canFly()) return;
+    const width = window.innerWidth, height = window.innerHeight;
+    const headerBottom = Math.min(document.querySelector('.cabecera').getBoundingClientRect().bottom, height * .6);
+    const top = Math.max(40, headerBottom + 25);
+    const bottom = Math.max(top + 50, height - 70);
+    const directions = [0, 1, 2, 3].filter(direction => direction !== previousDirection);
+    const direction = directions[Math.floor(Math.random() * directions.length)];
+    previousDirection = direction;
+    let start, end;
+    if (direction < 2) {
+      start = [direction === 0 ? -65 : width + 65, random(top, bottom)];
+      end = [direction === 0 ? width + 65 : -65, random(top, bottom)];
+    } else {
+      start = [random(40, Math.max(41, width - 80)), direction === 2 ? -65 : height + 65];
+      end = [random(40, Math.max(41, width - 80)), direction === 2 ? height + 65 : -65];
+    }
+    const size = random(.8, 1.05);
+    const frames = Array.from({ length: 7 }, (_, i) => {
+      const t = i / 6;
+      const x = start[0] + (end[0] - start[0]) * t + Math.sin(t * Math.PI * 3) * 20;
+      const y = start[1] + (end[1] - start[1]) * t + Math.sin(t * Math.PI * 4) * 16;
+      return { transform: `translate3d(${x}px, ${y}px, 0) rotate(${Math.sin(t * Math.PI * 4) * 12}deg) scale(${size})`, opacity: i === 0 || i === 6 ? 0 : .8 };
+    });
+    butterfly.classList.add('mariposa-volando');
+    const animation = butterfly.animate(frames, { duration: random(12000, 16000), easing: 'linear' });
+    flight = animation;
+    animation.finished.then(() => {
+      if (flight !== animation) return;
+      flight = null;
+      butterfly.classList.remove('mariposa-volando');
+      schedule(random(45000, 60000));
+    }, () => {});
+  }
+  function restart() { stop(); updateToggle(); schedule(random(9000, 14000)); }
+  toggle?.addEventListener('click', () => {
+    enabled = !enabled;
+    try { localStorage.setItem('acamari-butterfly', enabled ? 'on' : 'off'); } catch (_) {}
+    restart();
+  });
+  document.addEventListener('visibilitychange', restart);
+  reduceMotion.addEventListener('change', restart);
+  restart();
+})();
