@@ -1,4 +1,5 @@
 from functools import wraps
+from django.db.models import Prefetch
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
@@ -209,7 +210,7 @@ def acamari(request):
             Modulo.objects.filter(
                 nivel=alumno.nivel
             ).prefetch_related(
-                "recursos"
+                Prefetch("recursos", queryset=Recurso.objects.order_by("orden"), to_attr="recursos_ordenados")
             ).order_by(
                 "orden"
             )
@@ -245,9 +246,7 @@ def acamari(request):
     for modulo in modulos:
 
         recursos = list(
-            modulo.recursos.all().order_by(
-                "orden"
-            )
+            modulo.recursos_ordenados
         )
 
 
@@ -567,7 +566,7 @@ def acamari(request):
         for modulo in modulos:
 
             recursos_modulo = list(
-                modulo.recursos.all()
+                modulo.recursos_ordenados
             )
 
 

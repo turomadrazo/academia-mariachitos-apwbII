@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis módulos · Academia Mariachitos</title>
-<link rel="stylesheet" href="{% static 'css/acamari-plaza.css' %}?v=13">
-<script src="{% static 'js/acamari-plaza.js' %}?v=13" defer></script>
+<link rel="stylesheet" href="{% static 'css/acamari-plaza.css' %}?v=14">
+<script src="{% static 'js/acamari-plaza.js' %}?v=14" defer></script>
 <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon-am.svg' %}">
 </head>
 <body>
 <a class="saltar" href="#mis-modulos">Ir a mis módulos</a>
 <header class="cabecera" data-tema="{{ alumno.color_header }}">
-<a class="marca" href="{% url 'acamari' %}" aria-label="Academia Mariachitos, inicio"><img src="{% static 'img/logotipo-academia-mariachitos.png' %}" alt="Academia Mariachitos" width="469" height="130"></a>
+<a class="marca" href="{% url 'acamari' %}" aria-label="Academia Mariachitos, inicio"><img src="{% static 'img/logotipo-academia-mariachitos.webp' %}" alt="Academia Mariachitos" width="469" height="130"></a>
 <div class="perfil"><div class="avatar"><img src="{% static avatar_actual.imagen %}" alt="{{ avatar_actual.nombre }}"></div><div class="perfil-info"><h1>¡Hola, {{ alumno.nombre.split.0 }}!</h1><p>{% if alumno.grupo %}{{ alumno.grupo.nombre }}{% endif %}{% if alumno.nivel %} · {{ alumno.nivel.nombre }}{% endif %}</p><div class="avance"><div class="barra" role="progressbar" aria-label="Avance del nivel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ porcentaje }}"><span style="width:{{ porcentaje }}%"></span></div><span class="estrella" aria-hidden="true">★</span><strong>{{ porcentaje }}%</strong></div></div></div>
 <div class="acciones"><button class="ajustes" data-dialog="ajustes">⚙ Ajustes</button></div>
 <div class="notas" aria-hidden="true"><span>♪</span><span>♫</span><span>♩</span><span>♬</span><span>♪</span><span>♩</span><span>♫</span><span>♪</span><span>♬</span><span>♩</span><span>♫</span><span>♪</span></div>
@@ -21,7 +21,7 @@
 <section class="modulos" aria-label="Elige un módulo">
 {% for modulo in modulos %}{% with orden=modulo.orden %}
 <button type="button" class="tarjeta color-{{ modulo.orden }} estado-{{ modulo.estado_ui }}{% if forloop.first %} activa{% endif %}" data-modulo="{{ modulo.id }}" aria-controls="panel-{{ modulo.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" {% if not modulo.disponible_ui %}disabled{% endif %}>
-<span class="numero">{{ modulo.orden }}</span><span class="retrato"><img src="{% static 'img/modulos/' %}{% include 'alumno/modulo_ilustracion.html' %}.png" alt="" loading="eager"></span><strong class="titulo-modulo">{{ modulo.nombre }}</strong><span class="estado">{% if modulo.estado_ui == 'completado' %}✓ Completado{% elif modulo.estado_ui == 'en_progreso' %}▶ En proceso{% else %}▣ Bloqueado{% endif %}</span>
+<span class="numero">{{ modulo.orden }}</span><span class="retrato"><img src="{% static 'img/modulos/' %}{% include 'alumno/modulo_ilustracion.html' %}.webp" alt="" loading="eager"></span><strong class="titulo-modulo">{{ modulo.nombre }}</strong><span class="estado">{% if modulo.estado_ui == 'completado' %}✓ Completado{% elif modulo.estado_ui == 'en_progreso' %}▶ En proceso{% else %}▣ Bloqueado{% endif %}</span>
 </button>{% endwith %}{% empty %}<p class="vacio">Tu aventura está por comenzar. Tu profesor pronto agregará los módulos.</p>{% endfor %}
 </section>
 <div class="zona-inferior">
@@ -30,7 +30,7 @@
 {% for modulo in modulos %}{% with orden=modulo.orden %}
 <article class="panel color-{{ modulo.orden }}" id="panel-{{ modulo.id }}" {% if not forloop.first %}hidden{% endif %} aria-labelledby="titulo-{{ modulo.id }}">
 <button type="button" class="cerrar-actividades" data-close-activities aria-label="Cerrar actividades del módulo" title="Cerrar">×</button>
-<div class="personaje"><span class="nota-flotante" aria-hidden="true">♪</span><img src="{% static 'img/modulos/' %}{% include 'alumno/modulo_ilustracion.html' %}.png" alt="Ilustración de {{ modulo.nombre }}"><span class="nota-pequena" aria-hidden="true">♫</span></div>
+<div class="personaje"><span class="nota-flotante" aria-hidden="true">♪</span><img src="{% static 'img/modulos/' %}{% include 'alumno/modulo_ilustracion.html' %}.webp" alt="Ilustración de {{ modulo.nombre }}"><span class="nota-pequena" aria-hidden="true">♫</span></div>
 <div class="actividades"><div class="encabezado-panel"><button type="button" class="volver-modulos" data-close-activities>← Ver todos los módulos</button><p>MÓDULO {{ modulo.orden }}</p><h2 id="titulo-{{ modulo.id }}" tabindex="-1">{{ modulo.nombre }}</h2></div>
 {% if modulo.secciones_ui %}<div class="secciones">{% for seccion in modulo.secciones_ui %}<section class="seccion tipo-{{ seccion.tipo }}"><h4>{% if seccion.tipo == 'aprendizaje' %}Aprender{% elif seccion.tipo == 'practica' %}Practicar{% else %}Evaluación{% endif %}</h4><div class="recursos">{% for recurso in seccion.recursos %}
 {% if recurso.disponible %}<a class="recurso recurso-{{ recurso.estado }}" href="{{ recurso.url }}" {% if not recurso.es_interno %}target="_blank" rel="noopener noreferrer"{% endif %}>{% else %}<div class="recurso recurso-bloqueado" aria-disabled="true">{% endif %}
