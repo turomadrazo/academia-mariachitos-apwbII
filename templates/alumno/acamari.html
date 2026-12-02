@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis módulos · Academia Mariachitos</title>
-<link rel="stylesheet" href="{% static 'css/acamari-plaza.css' %}?v=17">
+<link rel="stylesheet" href="{% static 'css/acamari-plaza.css' %}?v=18">
 <script src="{% static 'js/acamari-plaza.js' %}?v=15" defer></script>
 <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon-am.svg' %}">
 </head>
@@ -35,6 +35,7 @@
 <div class="actividades"><div class="encabezado-panel"><button type="button" class="volver-modulos" data-close-activities>← Ver todos los módulos</button><p>MÓDULO {{ modulo.orden }}</p><h2 id="titulo-{{ modulo.id }}" tabindex="-1">{{ modulo.nombre }}</h2></div>
 {% if modulo.secciones_ui %}<div class="secciones">{% for seccion in modulo.secciones_ui %}<section class="seccion tipo-{{ seccion.tipo }}"><h4>{% if seccion.tipo == 'aprendizaje' %}Aprender{% elif seccion.tipo == 'practica' %}Practicar{% else %}Evaluación{% endif %}</h4><div class="recursos">{% for recurso in seccion.recursos %}
 {% if recurso.disponible %}<a class="recurso recurso-{{ recurso.estado }}" href="{{ recurso.url }}" {% if not recurso.es_interno %}target="_blank" rel="noopener noreferrer"{% endif %}>{% else %}<div class="recurso recurso-bloqueado" aria-disabled="true">{% endif %}
+{% if modulo.orden == 1 and seccion.tipo == 'aprendizaje' and recurso.titulo == 'Todo suena' %}<span class="miniatura-recurso" aria-hidden="true"><img src="{% static 'img/miniaturas/n1m1a1-todo-suena.webp' %}" alt="" loading="lazy"><span class="miniatura-play">▶</span></span>{% endif %}
 <span class="icono-recurso" aria-hidden="true">{% if not recurso.disponible %}▣{% elif seccion.tipo == 'aprendizaje' %}▶{% elif seccion.tipo == 'practica' %}♫{% else %}★{% endif %}</span><strong>{{ recurso.titulo }}</strong><span class="recurso-estado">{% if recurso.estado == 'completado' %}✓ Completado{% elif recurso.disponible %}¡Vamos! →{% else %}Bloqueado{% endif %}</span>{% if recurso.resultado != None %}<span class="resultado">Resultado: {{ recurso.resultado|floatformat:"-1" }}</span>{% endif %}
 {% if recurso.disponible %}</a>{% else %}</div>{% endif %}{% endfor %}</div></section>{% endfor %}</div>{% else %}<p class="proximamente">¡Pronto habrá nuevas actividades aquí!</p>{% endif %}
 <footer class="resumen">{% if modulo.estado_ui == 'completado' %}<span>✓ Módulo completado</span><strong>¡Lo hiciste muy bien! ★</strong>{% else %}<span>✦ Paso a paso, a tu ritmo</span><strong>Aprende · Practica · Descubre</strong>{% endif %}</footer>

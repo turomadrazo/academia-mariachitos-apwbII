@@ -136,3 +136,11 @@ body.notas-pausadas .notas span{animation-play-state:paused}
 
 /* Ilustraciones a todo el ancho, como portadas de los módulos. */
 .tarjeta .retrato img{object-fit:cover;object-position:center}
+
+/* Portada de Aprender: Todo suena. */
+.recurso:has(.miniatura-recurso){padding:0 0 12px;overflow:hidden;gap:7px}
+.miniatura-recurso{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#f5cf83;overflow:hidden}
+.miniatura-recurso img{display:block;width:100%;height:100%;object-fit:cover}
+.miniatura-play{position:absolute;inset:0;margin:auto;width:44px;height:44px;display:grid;place-items:center;padding-left:3px;border:2px solid #fff9;border-radius:50%;background:#14253e99;color:white;font-size:22px;box-shadow:0 2px 8px #0003}
+.miniatura-recurso+.icono-recurso{display:none}
+.recurso:has(.miniatura-recurso)>strong{padding:0 7px}
