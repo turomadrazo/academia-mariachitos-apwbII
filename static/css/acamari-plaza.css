@@ -144,3 +144,24 @@ body.notas-pausadas .notas span{animation-play-state:paused}
 .miniatura-play{position:absolute;inset:0;margin:auto;width:44px;height:44px;display:grid;place-items:center;padding-left:3px;border:2px solid #fff9;border-radius:50%;background:#14253e99;color:white;font-size:22px;box-shadow:0 2px 8px #0003}
 .miniatura-recurso+.icono-recurso{display:none}
 .recurso:has(.miniatura-recurso)>strong{padding:0 7px}
+
+/* Cabecera del módulo y actividades centradas. */
+.panel{display:block;padding:0;overflow:hidden}
+.modulo-banner{display:flex;align-items:stretch;background:var(--color);color:white;min-height:170px}
+.modulo-banner .personaje{flex:0 0 170px;width:170px;min-height:170px;margin:0;overflow:hidden}
+.modulo-banner .personaje img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.modulo-banner .encabezado-panel{align-self:center;min-width:0;padding:26px 70px 26px 30px;text-align:left}
+.modulo-banner .encabezado-panel p{color:#fff;font-size:clamp(25px,3.5vw,46px);letter-spacing:1px;margin:0 0 5px;font-weight:900}
+.modulo-banner .encabezado-panel h2{color:#fff;font-size:clamp(20px,2.4vw,30px);text-transform:uppercase;margin:0;line-height:1.15}
+.modulo-banner .volver-modulos{display:none}
+.panel .cerrar-actividades{color:var(--dark);top:12px;right:12px}
+.panel .actividades{max-width:1080px;margin:0 auto;padding:24px 30px 28px}
+.panel .secciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.panel .seccion h4{font-size:20px;margin:0 0 12px}
+.panel .recursos{gap:14px}
+.panel .recurso{min-height:140px;justify-content:center}
+.panel .recurso:has(.miniatura-recurso){justify-content:flex-start}
+.panel .recurso strong{font-size:16px}
+.panel .resumen{margin-top:24px}
+@media(max-width:850px){.modulo-banner{min-height:145px}.modulo-banner .personaje{flex-basis:145px;width:145px;min-height:145px}.modulo-banner .encabezado-panel{padding-left:22px}.panel .actividades{padding:22px 20px}.panel .secciones{gap:12px}.panel .seccion h4{font-size:17px}}
+@media(max-width:560px){.modulo-banner{min-height:120px}.modulo-banner .personaje{flex-basis:95px;width:95px;min-height:120px}.modulo-banner .encabezado-panel{padding:22px 48px 22px 14px}.modulo-banner .encabezado-panel p{font-size:23px}.modulo-banner .encabezado-panel h2{font-size:16px}.panel .cerrar-actividades{width:34px;height:34px;font-size:25px;top:8px;right:8px}.panel .actividades{padding:20px 12px}.panel .secciones{grid-template-columns:1fr;gap:24px;max-width:340px;margin:auto}.panel .seccion h4{font-size:20px}.panel .recurso{min-height:120px}.panel .resumen{gap:12px}}

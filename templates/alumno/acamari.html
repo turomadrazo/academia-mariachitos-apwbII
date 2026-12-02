@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis módulos · Academia Mariachitos</title>
-<link rel="stylesheet" href="{% static 'css/acamari-plaza.css' %}?v=18">
+<link rel="stylesheet" href="{% static 'css/acamari-plaza.css' %}?v=19">
 <script src="{% static 'js/acamari-plaza.js' %}?v=15" defer></script>
 <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon-am.svg' %}">
 </head>
@@ -31,8 +31,9 @@
 {% for modulo in modulos %}{% with orden=modulo.orden %}
 <article class="panel color-{{ modulo.orden }}" id="panel-{{ modulo.id }}" {% if not forloop.first %}hidden{% endif %} aria-labelledby="titulo-{{ modulo.id }}">
 <button type="button" class="cerrar-actividades" data-close-activities aria-label="Cerrar actividades del módulo" title="Cerrar">×</button>
-<div class="personaje"><span class="nota-flotante" aria-hidden="true">♪</span><img src="{% static 'img/modulos/' %}{% include 'alumno/modulo_ilustracion.html' %}.webp" alt="Ilustración de {{ modulo.nombre }}"><span class="nota-pequena" aria-hidden="true">♫</span></div>
-<div class="actividades"><div class="encabezado-panel"><button type="button" class="volver-modulos" data-close-activities>← Ver todos los módulos</button><p>MÓDULO {{ modulo.orden }}</p><h2 id="titulo-{{ modulo.id }}" tabindex="-1">{{ modulo.nombre }}</h2></div>
+<header class="modulo-banner"><div class="personaje"><span class="nota-flotante" aria-hidden="true">♪</span><img src="{% static 'img/modulos/' %}{% include 'alumno/modulo_ilustracion.html' %}.webp" alt="Ilustración de {{ modulo.nombre }}"><span class="nota-pequena" aria-hidden="true">♫</span></div>
+<div class="encabezado-panel"><button type="button" class="volver-modulos" data-close-activities>← Ver todos los módulos</button><p>MÓDULO {{ modulo.orden }}</p><h2 id="titulo-{{ modulo.id }}" tabindex="-1">{{ modulo.nombre }}</h2></div></header>
+<div class="actividades">
 {% if modulo.secciones_ui %}<div class="secciones">{% for seccion in modulo.secciones_ui %}<section class="seccion tipo-{{ seccion.tipo }}"><h4>{% if seccion.tipo == 'aprendizaje' %}Aprender{% elif seccion.tipo == 'practica' %}Practicar{% else %}Evaluación{% endif %}</h4><div class="recursos">{% for recurso in seccion.recursos %}
 {% if recurso.disponible %}<a class="recurso recurso-{{ recurso.estado }}" href="{{ recurso.url }}" {% if not recurso.es_interno %}target="_blank" rel="noopener noreferrer"{% endif %}>{% else %}<div class="recurso recurso-bloqueado" aria-disabled="true">{% endif %}
 {% if modulo.orden == 1 and seccion.tipo == 'aprendizaje' and recurso.titulo == 'Todo suena' %}<span class="miniatura-recurso" aria-hidden="true"><img src="{% static 'img/miniaturas/n1m1a1-todo-suena.webp' %}" alt="" loading="lazy"><span class="miniatura-play">▶</span></span>{% endif %}
