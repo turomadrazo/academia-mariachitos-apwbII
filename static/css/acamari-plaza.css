@@ -165,3 +165,13 @@ body.notas-pausadas .notas span{animation-play-state:paused}
 .panel .resumen{margin-top:24px}
 @media(max-width:850px){.modulo-banner{min-height:145px}.modulo-banner .personaje{flex-basis:145px;width:145px;min-height:145px}.modulo-banner .encabezado-panel{padding-left:22px}.panel .actividades{padding:22px 20px}.panel .secciones{gap:12px}.panel .seccion h4{font-size:17px}}
 @media(max-width:560px){.modulo-banner{min-height:120px}.modulo-banner .personaje{flex-basis:95px;width:95px;min-height:120px}.modulo-banner .encabezado-panel{padding:22px 48px 22px 14px}.modulo-banner .encabezado-panel p{font-size:23px}.modulo-banner .encabezado-panel h2{font-size:16px}.panel .cerrar-actividades{width:34px;height:34px;font-size:25px;top:8px;right:8px}.panel .actividades{padding:20px 12px}.panel .secciones{grid-template-columns:1fr;gap:24px;max-width:340px;margin:auto}.panel .seccion h4{font-size:20px}.panel .recurso{min-height:120px}.panel .resumen{gap:12px}}
+
+/* Paleta para reconocer colores primarios y secundarios. */
+.color-grupo{font-size:14px;color:#684427;margin:18px 0 12px;text-align:left}
+.muestra-rojo{background:#ed3237}.muestra-amarillo{background:#ffdb20}.muestra-azul{background:#1674e8}.muestra-naranja{background:#ff851b}.muestra-verde{background:#39a64b}.muestra-lila{background:#913bd0}
+.cabecera[data-tema="rojo"]{background:linear-gradient(110deg,#f3837c,#ffb2a8);border-color:#ffc7bd}
+.cabecera[data-tema="amarillo"]{background:linear-gradient(110deg,#ffd345,#ffe37c);border-color:#ffecaa}
+.cabecera[data-tema="azul"]{background:linear-gradient(110deg,#65b6f1,#a2d4fa);border-color:#c2e5ff}
+.cabecera[data-tema="naranja"]{background:linear-gradient(110deg,#ffa144,#ffc17e);border-color:#ffd4a7}
+.cabecera[data-tema="verde"]{background:linear-gradient(110deg,#80cc87,#b4e4a6);border-color:#d0efbf}
+.cabecera[data-tema="lila"]{background:linear-gradient(110deg,#bc92e5,#d4b6f1);border-color:#e7d3fa}
