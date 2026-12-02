@@ -135,4 +135,4 @@ body.notas-pausadas .notas span{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.mariposa-capa{display:none}}
 
 /* Ilustraciones a todo el ancho, como portadas de los módulos. */
-body:not(.actividades-abiertas) .tarjeta .retrato img{object-fit:cover;object-position:center}
+.tarjeta .retrato img{object-fit:cover;object-position:center}
