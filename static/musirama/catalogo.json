@@ -1,0 +1,100 @@
+[
+  {
+    "id": "campana",
+    "nombre": "Campana",
+    "imagen": "campana.png",
+    "audio_original": "campanademano.mp3",
+    "duracion_prueba_maxima": 3
+  },
+  {
+    "id": "tambor",
+    "nombre": "Tambor",
+    "imagen": "tambor",
+    "audio_original": "tambor.mp3",
+    "duracion_prueba_maxima": 3
+  },
+  {
+    "id": "maracas",
+    "nombre": "Maracas",
+    "imagen": "maracas.png",
+    "audio_original": "maracas.mp3",
+    "duracion_prueba_maxima": 3
+  },
+  {
+    "id": "triangulo",
+    "nombre": "Triángulo",
+    "imagen": "triangulo.png",
+    "audio_original": "triangulo.mp3",
+    "duracion_prueba_maxima": 3
+  },
+  {
+    "id": "pandereta",
+    "nombre": "Pandereta",
+    "imagen": "pandero.png",
+    "audio_original": "pandereta.mp3",
+    "duracion_prueba_maxima": 3
+  },
+  {
+    "id": "trompeta",
+    "nombre": "Trompeta",
+    "imagen": "trompeta.png",
+    "audio_original": "trompeta.mp3",
+    "duracion_prueba_maxima": 3
+  },
+  {
+    "id": "silbato",
+    "nombre": "Silbato",
+    "imagen": "silbato.png",
+    "audio_original": "silbato.mp3",
+    "duracion_prueba_maxima": 3
+  },
+  {
+    "id": "llaves",
+    "nombre": "Llaves",
+    "imagen": "llaves.png",
+    "audio_original": "llaves.mp3",
+    "duracion_prueba_maxima": 3
+  },
+  {
+    "id": "papel",
+    "nombre": "Papel",
+    "imagen": "papel.png",
+    "audio_original": "papel.mp3",
+    "duracion_prueba_maxima": 3
+  },
+  {
+    "id": "puerta",
+    "nombre": "Puerta",
+    "imagen": "puerta.png",
+    "audio_original": "puerta.mp3",
+    "duracion_prueba_maxima": 3
+  },
+  {
+    "id": "beso",
+    "nombre": "Beso",
+    "imagen": "beso.png",
+    "audio_original": "beso.mp3",
+    "duracion_prueba_maxima": 3
+  },
+  {
+    "id": "patito",
+    "nombre": "Patito",
+    "imagen": "patito.png",
+    "audio_original": "patito.mp3",
+    "duracion_prueba_maxima": 3
+  },
+  {
+    "id": "estornudo",
+    "nombre": "Estornudo",
+    "imagen": "estronudo.png",
+    "audio_original": "estornudo.mp3",
+    "duracion_prueba_maxima": 3
+  },
+  {
+    "id": "aplauso",
+    "nombre": "Aplauso",
+    "imagen": "aplauso.png",
+    "audio_original": "aplauso.mp3",
+    "duracion_prueba_maxima": 3
+  }
+]
