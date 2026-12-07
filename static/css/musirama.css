@@ -60,3 +60,17 @@
 @media(max-width:1000px){.zona-cartas{grid-template-columns:145px minmax(0,440px) 145px;gap:8px}.actor{height:290px}}
 @media(max-width:850px){.zona-cartas{grid-template-columns:115px minmax(0,410px) 115px;gap:7px}.actor{height:240px}}
 @media(max-width:700px){.zona-cartas{grid-template-columns:1fr}.actor{display:none}}
+
+/* Celebración breve y ligera: la animación ocurre solo al abrir el modal. */
+dialog.fiesta-modal{width:min(690px,calc(100% - 28px));padding:18px 28px 24px;overflow-x:hidden;background:radial-gradient(ellipse at 50% 20%,#fffdf5 20%,#e9faff 85%);border:5px solid white;box-shadow:0 8px 0 #0b83ac44,0 22px 70px #092e5455}
+.fiesta-personajes{position:relative;display:block;width:100%;height:auto;max-height:270px;object-fit:contain;z-index:1}
+.fiesta-modal h2{position:relative;z-index:1;margin:3px 0 8px;color:#124372;font-size:clamp(34px,5vw,46px);letter-spacing:-1px;text-shadow:0 2px white}
+.fiesta-modal>p:not(.fiesta-etiqueta){position:relative;z-index:1;margin:0 0 20px;font-size:20px;color:#375b7a}
+.fiesta-etiqueta{position:relative;z-index:1;font-size:12px!important;letter-spacing:2px;font-weight:900;color:#1685a8;margin:8px 0!important}
+.fiesta-modal .play{position:relative;z-index:1;width:82px;height:82px;font-size:40px;background:linear-gradient(#ffa235,#f27a1c);box-shadow:0 5px 0 #bd541d,0 8px 16px #e17d2a25}
+.fiesta-seguir{position:relative;z-index:1;display:block;margin-top:13px;font-weight:bold;font-size:15px;color:#37708b}
+.fiesta-confeti{position:absolute;inset:0;overflow:hidden;border-radius:28px;pointer-events:none}
+.fiesta-confeti i{position:absolute;left:var(--x);top:-30px;width:10px;height:18px;border-radius:3px;background:var(--tono);opacity:0;transform:rotate(var(--giro))}
+.fiesta-confeti i:nth-child(3n){width:8px;height:8px;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){.fiesta-modal[open] .fiesta-confeti i{animation:confeti-festejo 3.2s ease-out var(--delay) both}.fiesta-modal[open] .fiesta-personajes{animation:fiesta-entrada .4s ease-out}@keyframes confeti-festejo{0%{opacity:0;transform:translateY(-10px) rotate(var(--giro))}12%{opacity:.9}85%{opacity:.8}100%{opacity:0;transform:translateY(650px) rotate(calc(var(--giro) + 280deg))}}@keyframes fiesta-entrada{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}}
+@media(max-width:560px){dialog.fiesta-modal{padding:18px 14px 22px}.fiesta-personajes{max-height:220px}.fiesta-modal>p:not(.fiesta-etiqueta){font-size:17px}.fiesta-modal .play{width:76px;height:76px;font-size:36px}}

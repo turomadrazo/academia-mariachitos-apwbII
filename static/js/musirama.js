@@ -46,15 +46,15 @@
   }
 
   function stopAudio(){clearTimeout(audioTimer);if(audio){audio.pause();audio.onended=null;audio.onerror=null;audio=null;}if(finishAudio){const done=finishAudio;finishAudio=null;done();}}
-  function play(id){
+  function play(id,duration=3000){
     stopAudio();
     if(id==='silencio'||muted)return Promise.resolve();
     return new Promise(resolve=>{
-      const clip=new Audio(base+'audio/'+id+'.mp3');audio=clip;clip.volume=.7;
+      const clip=new Audio(base+'audio/'+id+'.mp3');audio=clip;clip.volume=id==='celebracion'?.5:.7;
       const done=()=>{if(audio===clip){clip.pause();audio=null;}clearTimeout(audioTimer);finishAudio=null;resolve();};
       finishAudio=done;clip.onended=done;
       clip.onerror=()=>{$('audio-aviso').textContent='No se pudo reproducir. Puedes volver a escucharlo.';done();};
-      clip.play().then(()=>{if(audio===clip)audioTimer=setTimeout(done,3000);}).catch(()=>{$('audio-aviso').textContent='Toca Escuchar para activar el sonido.';done();});
+      clip.play().then(()=>{if(audio===clip)audioTimer=setTimeout(done,duration);}).catch(()=>{$('audio-aviso').textContent='Toca Escuchar para activar el sonido.';done();});
     });
   }
   function clearTimers(){token++;clearTimeout(clock);clearTimeout(flipTimer);clearTimeout(carouselTimer);stopAudio();}
@@ -132,7 +132,7 @@
     const [a,b]=selected;
     if(deck[a].id===deck[b].id){
       deck[a].matched=deck[b].matched=true;found++;if(found===rounds[index].length)checkpoint(index+1);$('mensaje').textContent='¡Encontraste una pareja!';selected=[];updateCards();
-      flipTimer=setTimeout(()=>{if(found===rounds[index].length){phase='celebrate';stopAudio();$('celebracion').showModal();$('continuar').focus();}else{phase='playing';updateCards();}},1000);
+      flipTimer=setTimeout(()=>{if(found===rounds[index].length){phase='celebrate';stopAudio();$('celebracion').showModal();play('celebracion',5500);$('continuar').focus();}else{phase='playing';updateCards();}},1000);
     }else{
       $('mensaje').textContent='Son diferentes. ¡Prueba otra vez!';
       flipTimer=setTimeout(()=>{selected=[];phase='playing';updateCards();},1500);
