@@ -44,3 +44,10 @@
 
 #estado-partida{display:block;font-size:12px;color:#52727f;margin-top:5px}#estado-partida:empty{display:none}
 .portada-accion{flex-wrap:wrap}#retomar{font-size:17px;font-weight:bold;color:#0c6487}.reiniciar-partida{border:0;border-radius:15px;padding:10px 14px;background:#e1f4f9;color:#155b7b;font-weight:bold;font-size:14px}
+
+/* El salón de Tonito acompaña al tablero sin competir con las cartas. */
+.tablero-panel{background-image:linear-gradient(#fffaf02b,#fffaf02b),url('../musirama/img/salon-tonito-1440.webp');background-size:cover;background-position:center}
+.tablero-panel::before,.tablero-panel::after{display:none}
+.tablero-panel h2{width:fit-content;max-width:100%;padding:9px 23px;border-radius:22px;background:#fffcf0ed;box-shadow:0 3px 0 #6d563c1a;text-shadow:none}
+.cartas::before{background:#fffef2c9;border-color:#fff9e2bd;box-shadow:0 6px 18px #493c2020}
+@media(max-width:700px){.tablero-panel{background-image:linear-gradient(#fffaf040,#fffaf040),url('../musirama/img/salon-tonito-800.webp')}.tablero-panel h2{padding:9px 15px}}
