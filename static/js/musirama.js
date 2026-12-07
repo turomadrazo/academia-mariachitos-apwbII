@@ -7,6 +7,44 @@
   let index=0, phase='cover', deck=[], selected=[], found=0, muted=false, saved=false, saving=false;
   let audio=null, finishAudio=null, audioTimer=null, clock=null, flipTimer=null, carouselTimer=null, token=0, slide=0;
   const image = id => base+'img/'+id+'.webp';
+  const storageKey='musirama-v1-'+root.dataset.partida;
+  let pendingRound=Number(root.dataset.ronda)||0, syncQueue=Promise.resolve(), pendingReset=false;
+  try { const local=JSON.parse(localStorage.getItem(storageKey));
+    if(local && Number.isInteger(local.round) && local.round>=0 && local.round<=9)
+      {pendingRound=local.reset?local.round:Math.max(pendingRound,local.round);pendingReset=!!local.reset;}
+  } catch (_) { /* El guardado de cuenta funciona aunque no haya almacenamiento local. */ }
+  function checkpoint(round, reset=false){
+    pendingRound=round;pendingReset=pendingReset||reset;const needsReset=pendingReset;
+    try{localStorage.setItem(storageKey,JSON.stringify({round,reset:needsReset}));}catch(_){}
+    $('estado-partida').textContent='Guardando…';
+    syncQueue=syncQueue.catch(()=>{}).then(async()=>{
+      const data=new FormData($('form-completar'));data.set('ronda',String(round));
+      if(needsReset)data.set('reiniciar','1');
+      try{
+        const response=await fetch(root.dataset.guardar,{method:'POST',body:data,credentials:'same-origin',keepalive:true});
+        const result=await response.json();if(!response.ok||!result.ok)throw Error('save');
+        if(pendingRound===round){
+          pendingReset=false;
+          try{localStorage.setItem(storageKey,JSON.stringify({round,reset:false}));}catch(_){}
+          $('estado-partida').textContent='✓ Partida guardada';
+        }
+      }catch(_){$('estado-partida').textContent='Guardado en este dispositivo; se sincronizará al volver.';}
+    });return syncQueue;
+  }
+  function showFinal(){clearTimers();phase='final';$('portada').hidden=true;$('juego').hidden=true;$('final').hidden=false;$('repetir').focus();save();}
+  function resume(){
+    if(pendingRound===9){showFinal();return;}
+    index=pendingRound;prepare();
+    if(index>0)presentation();else $('iniciar').focus();
+  }
+  if(pendingRound>0){
+    $('retomar').hidden=false;
+    $('retomar').textContent=pendingRound===9?'¡Ya completaste Musirama!':`Continuar: nivel ${Math.floor(pendingRound/3)+1}, ronda ${pendingRound%3+1}`;
+    $('entrar').setAttribute('aria-label',pendingRound===9?'Ver juego completado':'Continuar mi partida');
+    $('desde-inicio').hidden=false;
+    checkpoint(pendingRound);
+  }
+
   function stopAudio(){clearTimeout(audioTimer);if(audio){audio.pause();audio.onended=null;audio.onerror=null;audio=null;}if(finishAudio){const done=finishAudio;finishAudio=null;done();}}
   function play(id){
     stopAudio();
@@ -93,7 +131,7 @@
     phase='resolving';updateCards();
     const [a,b]=selected;
     if(deck[a].id===deck[b].id){
-      deck[a].matched=deck[b].matched=true;found++;$('mensaje').textContent='¡Encontraste una pareja!';selected=[];updateCards();
+      deck[a].matched=deck[b].matched=true;found++;if(found===rounds[index].length)checkpoint(index+1);$('mensaje').textContent='¡Encontraste una pareja!';selected=[];updateCards();
       flipTimer=setTimeout(()=>{if(found===rounds[index].length){phase='celebrate';stopAudio();$('celebracion').showModal();$('continuar').focus();}else{phase='playing';updateCards();}},1000);
     }else{
       $('mensaje').textContent='Son diferentes. ¡Prueba otra vez!';
@@ -106,7 +144,8 @@
     try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),credentials:'same-origin'});const result=await response.json();if(!response.ok||!result.ok)throw Error('save');saved=true;$('guardado').textContent='✓ Tu avance está guardado';}
     catch(_){$('guardado').textContent='No pudimos guardar tu avance. Puedes intentarlo otra vez.';$('guardar-otra').hidden=false;}finally{saving=false;}
   }
-  $('entrar').addEventListener('click',()=>{index=0;prepare();$('iniciar').focus();});
+  $('entrar').addEventListener('click',resume);
+  $('desde-inicio').addEventListener('click',()=>{checkpoint(0,true);index=0;prepare();$('iniciar').focus();});
   $('iniciar').addEventListener('click',presentation);
   $('siguiente-sonido').addEventListener('click',()=>{slide++;showSlide();});
   $('reescuchar').addEventListener('click',()=>{clearTimeout(carouselTimer);showSlide();});
@@ -114,9 +153,9 @@
   $('continuar').addEventListener('click',()=>{
     $('celebracion').close();index++;
     if(index<rounds.length){prepare();presentation();}
-    else{clearTimers();phase='final';$('juego').hidden=true;$('final').hidden=false;$('repetir').focus();save();}
+    else{showFinal();}
   });
-  $('repetir').addEventListener('click',()=>{index=0;prepare();$('iniciar').focus();});
+  $('repetir').addEventListener('click',()=>{checkpoint(0,true);index=0;prepare();$('iniciar').focus();});
   $('guardar-otra').addEventListener('click',save);
   $('ayuda').addEventListener('click',()=>{stopAudio();$('info').showModal();});
   $('sonido').addEventListener('click',()=>{muted=!muted;stopAudio();$('sonido').textContent=muted?'🔇':'🔊';$('sonido').setAttribute('aria-pressed',String(muted));$('sonido').setAttribute('aria-label',muted?'Activar sonidos':'Silenciar sonidos');});

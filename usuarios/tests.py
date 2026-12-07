@@ -200,3 +200,43 @@ class IntegracionFrontendBackendTests(TestCase):
             respuesta.url,
             reverse("acamari")
         )
+
+class MusiramaPersistenceTests(TestCase):
+    def setUp(self):
+        self.nivel = Nivel.objects.create(nombre='Nivel 1')
+        self.user = User.objects.create_user(username='musirama')
+        self.alumno = Alumno.objects.create(nombre='Uno', usuario=self.user, nivel=self.nivel)
+        self.otro = Alumno.objects.create(nombre='Dos', nivel=self.nivel)
+        self.modulo = Modulo.objects.create(nombre='Sonidos', nivel=self.nivel, orden=1)
+        self.recurso = Recurso.objects.create(modulo=self.modulo, tipo='practica', titulo='Todo suena', orden=3)
+        self.client.force_login(self.user)
+        self.url = reverse('guardar_musirama', args=[self.recurso.id])
+
+    def test_round_survives_reload_and_belongs_to_current_student(self):
+        from progreso.models import PartidaMusirama
+        self.assertEqual(self.client.post(self.url, {'ronda': 4, 'alumno': self.otro.pk}).status_code, 200)
+        partida = PartidaMusirama.objects.get(alumno=self.alumno, recurso=self.recurso)
+        self.assertEqual(partida.ronda_pendiente, 4)
+        self.assertFalse(PartidaMusirama.objects.filter(alumno=self.otro).exists())
+        response = self.client.get(reverse('alumno_recurso', args=[self.recurso.id]))
+        self.assertContains(response, 'data-ronda="4"')
+        self.assertFalse(Progreso.objects.filter(alumno=self.alumno, recurso=self.recurso, estado='completado').exists())
+
+    def test_delayed_save_cannot_move_progress_back_and_explicit_reset_can(self):
+        self.client.post(self.url, {'ronda': 6})
+        self.assertEqual(self.client.post(self.url, {'ronda': 2}).json()['ronda'], 6)
+        self.assertEqual(self.client.post(self.url, {'ronda': 0, 'reiniciar': '1'}).json()['ronda'], 0)
+
+    def test_validation_level_and_method(self):
+        for value in ('x', -1, 10):
+            self.assertEqual(self.client.post(self.url, {'ronda': value}).status_code, 400)
+        self.assertEqual(self.client.get(self.url).status_code, 405)
+        self.alumno.nivel = Nivel.objects.create(nombre='Otro nivel')
+        self.alumno.save()
+        self.assertEqual(self.client.post(self.url, {'ronda': 1}).status_code, 403)
+
+    def test_csrf_is_required(self):
+        from django.test import Client
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.user)
+        self.assertEqual(client.post(self.url, {'ronda': 1}).status_code, 403)

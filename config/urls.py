@@ -31,6 +31,8 @@ urlpatterns = [
         name="alumno_recurso"
     ),
 
+    path("acamari/recurso/<int:recurso_id>/musirama/guardar/", views.guardar_musirama, name="guardar_musirama"),
+
     path(
         "acamari/recurso/<int:recurso_id>/completar/",
         views.completar_recurso,

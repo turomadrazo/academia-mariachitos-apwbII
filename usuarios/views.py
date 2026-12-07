@@ -1,5 +1,6 @@
 from functools import wraps
 from django.db.models import Prefetch
+from django.db import transaction
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
@@ -13,7 +14,7 @@ from escuela.models import Profesor, Alumno, Grupo, Nivel
 from escuela.avatares import AVATARES_INICIALES
 from escuela.temas import COLORES_HEADER
 from contenido.models import Modulo, Recurso
-from progreso.models import Progreso
+from progreso.models import Progreso, PartidaMusirama
 
 
 # =========================================================
@@ -731,6 +732,9 @@ def alumno_recurso(request, recurso_id):
         "juego",
         "practica",
     ]:
+        if recurso.orden == 3 and recurso.modulo.orden == 1:
+            partida = PartidaMusirama.objects.filter(alumno=alumno, recurso=recurso).first()
+            contexto["musirama_ronda"] = partida.ronda_pendiente if partida else 0
 
         return render(
             request,
@@ -2164,3 +2168,28 @@ def alumno_avatar(request):
     request.alumno.color_header = color
     request.alumno.save(update_fields=["avatar", "color_header"])
     return redirect("acamari")
+
+
+@alumno_required
+@require_POST
+def guardar_musirama(request, recurso_id):
+    recurso = get_object_or_404(Recurso.objects.select_related("modulo__nivel"), id=recurso_id)
+    if (request.alumno.nivel_id != recurso.modulo.nivel_id
+            or request.alumno.nivel_id is None
+            or recurso.tipo not in ("juego", "practica")
+            or recurso.orden != 3 or recurso.modulo.orden != 1
+            or not recurso_desbloqueado(request.alumno, recurso)):
+        return JsonResponse({"ok": False}, status=403)
+    try:
+        ronda = int(request.POST.get("ronda", ""))
+    except (TypeError, ValueError):
+        return JsonResponse({"ok": False}, status=400)
+    if not 0 <= ronda <= 9:
+        return JsonResponse({"ok": False}, status=400)
+    reiniciar = request.POST.get("reiniciar") == "1"
+    with transaction.atomic():
+        partida, _ = PartidaMusirama.objects.get_or_create(alumno=request.alumno, recurso=recurso)
+        partida = PartidaMusirama.objects.select_for_update().get(pk=partida.pk)
+        partida.ronda_pendiente = ronda if reiniciar else max(partida.ronda_pendiente, ronda)
+        partida.save(update_fields=["ronda_pendiente", "fecha_actualizacion"])
+    return JsonResponse({"ok": True, "ronda": partida.ronda_pendiente})
