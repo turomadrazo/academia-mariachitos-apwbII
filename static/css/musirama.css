@@ -51,3 +51,12 @@
 .tablero-panel h2{width:fit-content;max-width:100%;padding:9px 23px;border-radius:22px;background:#fffcf0ed;box-shadow:0 3px 0 #6d563c1a;text-shadow:none}
 .cartas::before{background:#fffef2c9;border-color:#fff9e2bd;box-shadow:0 6px 18px #493c2020}
 @media(max-width:700px){.tablero-panel{background-image:linear-gradient(#fffaf040,#fffaf040),url('../musirama/img/salon-tonito-800.webp')}.tablero-panel h2{padding:9px 15px}}
+
+/* Guías con mayor presencia y sombra de contacto sobre el piso del salón. */
+.zona-cartas{grid-template-columns:250px minmax(0,570px) 250px;gap:14px}
+.actor{height:400px;isolation:isolate;overflow:visible;background-size:300% 100%;filter:drop-shadow(0 6px 3px #30254322)}
+.actor::after{content:'';position:absolute;left:16%;right:16%;bottom:2%;height:17px;border-radius:50%;background:radial-gradient(ellipse,#30243c50 0,#30243c26 45%,transparent 74%);filter:blur(3px);z-index:-1;pointer-events:none}
+@media(max-width:1200px){.zona-cartas{grid-template-columns:190px minmax(0,500px) 190px;gap:10px}.actor{height:335px}}
+@media(max-width:1000px){.zona-cartas{grid-template-columns:145px minmax(0,440px) 145px;gap:8px}.actor{height:290px}}
+@media(max-width:850px){.zona-cartas{grid-template-columns:115px minmax(0,410px) 115px;gap:7px}.actor{height:240px}}
+@media(max-width:700px){.zona-cartas{grid-template-columns:1fr}.actor{display:none}}
