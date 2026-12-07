@@ -175,3 +175,7 @@ body.notas-pausadas .notas span{animation-play-state:paused}
 .cabecera[data-tema="naranja"]{background:linear-gradient(110deg,#ffa144,#ffc17e);border-color:#ffd4a7}
 .cabecera[data-tema="verde"]{background:linear-gradient(110deg,#80cc87,#b4e4a6);border-color:#d0efbf}
 .cabecera[data-tema="lila"]{background:linear-gradient(110deg,#bc92e5,#d4b6f1);border-color:#e7d3fa}
+
+.miniatura-musirama{background:#20c8e9}.miniatura-musirama img{object-fit:contain}
+.recurso-bloqueado .miniatura-recurso img{filter:grayscale(1);opacity:.6}
+.recurso-bloqueado .miniatura-play{display:none}
