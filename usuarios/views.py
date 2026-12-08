@@ -736,6 +736,8 @@ def alumno_recurso(request, recurso_id):
             partida = PartidaMusirama.objects.filter(alumno=alumno, recurso=recurso).first()
             contexto["musirama_ronda"] = partida.ronda_pendiente if partida else 0
 
+        if recurso.modulo.orden == 1 and recurso.orden == 4:
+            return render(request, "alumno/juego_canastas.html", contexto)
         return render(
             request,
             "alumno/juego_todo_suena.html" if recurso.orden == 3 and recurso.modulo.orden == 1 else "alumno/juego_sonido.html",
