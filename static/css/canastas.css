@@ -3,3 +3,24 @@
 @media(max-width:1150px){.canastas-escena{grid-template-columns:140px minmax(0,650px) 140px;gap:8px}.guia-canasta{height:295px}.ficha{width:100px;height:100px}.canasta-rotulo{font-size:21px;padding:8px 15px}}
 @media(max-width:850px){.canastas-escena{grid-template-columns:95px minmax(0,600px) 95px;gap:5px}.guia-canasta{height:240px}.canastas-panel{padding:20px 12px}.ficha{width:90px;height:90px}.fichas{gap:16px 12px}.contenedores{gap:15px}.canasta-rotulo{font-size:18px;padding:7px 13px}.canasta{height:150px}}
 @media(max-width:650px){.canastas-panel{border-radius:28px;background-image:linear-gradient(#fff9e859,#fff9e859),url('../musirama/img/salon-tonito-800.webp')}.canastas-escena{grid-template-columns:1fr}.guia-canasta{display:none}.fichas{min-height:230px;padding:16px 8px}.ficha{width:85px;height:85px}.canastas-pista{font-size:13px}.canastas-progreso{font-size:14px;gap:17px;padding:11px 18px}.canastas-panel h2{font-size:23px}.canasta{height:145px}.canasta-rotulo{font-size:20px}.canasta-rotulo>span{font-size:26px}.referencia{font-size:13px;padding:8px}.canastas-mensaje{font-size:16px}}
+
+/* Una ficha por turno, escenario de pizarrón y colección visible en las canastas. */
+.canastas-panel{background-image:linear-gradient(#fff4df15,#fff4df15),url('../musirama/img/salon-tonito-1440.webp');padding:20px 24px 24px}
+.canastas-progreso{background:#0f527c;color:#fff6d9;border:3px solid #fff8df;box-shadow:0 4px 0 #b47b3c44;letter-spacing:.2px}
+.canastas-panel h2{background:#fff7df;border:3px solid white;color:#15496c;box-shadow:0 3px 0 #b5834e40}
+.canastas-escena{grid-template-columns:210px minmax(0,720px) 210px;gap:15px}.guia-canasta{height:400px}
+.pizarron-juego{position:relative;isolation:isolate;border:10px solid #c9894c;border-radius:23px;background:radial-gradient(ellipse at 50% 20%,#327a70,#145e58);box-shadow:inset 0 0 0 3px #915b2d,0 5px 0 #8c5b3540;min-height:245px;padding:10px 14px 12px}
+.pizarron-nota{position:absolute;left:8%;top:15%;font-size:100px;color:#c1e8cc;opacity:.2;transform:rotate(-12deg);z-index:-1;pointer-events:none}
+.fichas{background:none;border:0;border-radius:0;min-height:178px;padding:8px;overflow:visible}.ficha{width:145px;height:145px;border-width:6px;box-shadow:0 6px 0 #caa56f,0 8px 20px #043d4670}.ficha .oir{width:38px;height:38px;font-size:21px}
+.escucha-ficha{display:inline-block;color:#fff9dc;font-size:15px;font-weight:bold;padding:5px 12px;background:#093e4140;border-radius:15px}.contenedores{margin-top:25px;gap:30px;max-width:650px}
+.canasta{height:215px;border-width:6px;border-radius:18px 18px 42px 42px;box-shadow:inset 6px 0 0 #fff2,0 8px 0 #78441e33}.boca{z-index:2;height:57px;top:-21px;border-width:8px}
+.canasta-rotulo{margin-top:103px;padding:8px 24px;font-size:27px;border-radius:22px}.canasta-rotulo>span{font-size:34px}
+.guardadas{position:absolute;z-index:3;top:-7px;left:10%;right:10%;display:flex;justify-content:center;align-content:flex-start;flex-wrap:wrap;gap:4px;min-height:45px;pointer-events:none}
+.ficha-guardada{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:3px solid #fff8de;border-radius:50%;background:#ffefd0;box-shadow:0 2px 4px #382c2444}.ficha-guardada img{width:91%;height:91%;object-fit:contain}
+.canastas-mensaje{border:2px solid white;box-shadow:0 3px 0 #a8865933}.ficha.arrastrando{position:relative;z-index:30}
+@media(prefers-reduced-motion:no-preference){.ficha-guardada{animation:coleccionar .3s ease-out}@keyframes coleccionar{from{opacity:0;transform:translateY(-20px) scale(.6)}to{opacity:1;transform:translateY(0) scale(1)}}}
+@media(max-width:1150px){.canastas-escena{grid-template-columns:150px minmax(0,650px) 150px;gap:10px}.guia-canasta{height:340px}.canasta-rotulo{font-size:24px;padding:9px 19px}.ficha-guardada{width:36px;height:36px;flex-basis:36px}}
+@media(max-width:850px){.canastas-escena{grid-template-columns:105px minmax(0,600px) 105px;gap:7px}.guia-canasta{height:285px}.canastas-panel{padding:18px 12px}.pizarron-juego{border-width:8px;padding:8px;min-height:225px}.fichas{min-height:155px}.ficha{width:130px;height:130px}.contenedores{gap:18px}.canasta{height:205px}.canasta-rotulo{font-size:21px;padding:8px 15px}.guardadas{left:5%;right:5%}.ficha-guardada{width:32px;height:32px;flex-basis:32px}}
+@media(max-width:650px){.canastas-panel{background-image:linear-gradient(#fff4df22,#fff4df22),url('../musirama/img/salon-tonito-800.webp')}.canastas-escena{grid-template-columns:1fr}.pizarron-juego{min-height:220px;border-radius:21px}.ficha{width:137px;height:137px}.contenedores{gap:17px;margin-top:20px}.canasta{height:205px}.canasta-rotulo{font-size:23px;margin-top:104px;padding:7px 17px}.canasta-rotulo>span{font-size:29px}.ficha-guardada{width:34px;height:34px;flex-basis:34px}.guardadas{gap:3px}.canastas-progreso{font-size:14px;padding:10px 15px}}
+
+.pizarron-juego{z-index:4}.contenedores{position:relative;z-index:1}
