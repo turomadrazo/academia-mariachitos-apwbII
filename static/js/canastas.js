@@ -87,7 +87,10 @@
     const b=document.createElement('button');t.el=b;b.type='button';b.className='ficha';
     b.setAttribute('aria-label',`${t.name}. Toca para escuchar o arrastra a una canasta`);
     const body=document.createElement('span');body.className='ficha-cuerpo';
-    const img=document.createElement('img');img.src=pieces+t.image+'.webp';img.alt='';img.draggable=false;body.append(img);b.append(body);
+    const img=document.createElement('img');img.src=pieces+t.image+'.webp';img.alt='';img.draggable=false;body.append(img);
+    const meter=document.createElement('span');meter.className='medidor-sonido';meter.setAttribute('aria-hidden','true');
+    for(let n=0;n<6;n++){const bar=document.createElement('span');bar.className='medidor-barra';meter.append(bar);}
+    body.append(meter);b.append(body);
     b.addEventListener('pointerdown',e=>{
       if(phase!=='playing'||t.done||drag||e.button!==0)return;
       selected=i;stopAudio();drag={i,x:e.clientX,y:e.clientY,pointer:e.pointerId,moved:false};b.setPointerCapture(e.pointerId);
