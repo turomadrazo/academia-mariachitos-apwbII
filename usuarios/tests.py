@@ -258,3 +258,20 @@ class CanastasRoutingTests(TestCase):
         with patch('usuarios.views.recurso_desbloqueado', return_value=False):
             response = self.client.get(reverse('alumno_recurso', args=[recurso.pk]))
         self.assertRedirects(response, reverse('acamari'), fetch_redirect_response=False)
+
+class LibroEvaluacionRoutingTests(TestCase):
+    def test_modulo_uno_opens_book_and_keeps_access_checks(self):
+        from unittest.mock import patch
+        nivel = Nivel.objects.create(nombre='Nivel 1')
+        user = User.objects.create_user(username='libro-evaluacion')
+        alumno = Alumno.objects.create(nombre='Prueba', usuario=user, nivel=nivel)
+        modulo = Modulo.objects.create(nombre='Sonidos', orden=1, nivel=nivel)
+        recurso = Recurso.objects.create(modulo=modulo, tipo='evaluacion', titulo='Evaluación', orden=5)
+        self.client.force_login(user)
+        with patch('usuarios.views.recurso_desbloqueado', return_value=True):
+            response = self.client.get(reverse('alumno_recurso', args=[recurso.pk]))
+        self.assertTemplateUsed(response, 'alumno/evaluacion_libro.html')
+        self.assertContains(response, 'evaluacion-libro.js')
+        with patch('usuarios.views.recurso_desbloqueado', return_value=False):
+            response = self.client.get(reverse('alumno_recurso', args=[recurso.pk]))
+        self.assertRedirects(response, reverse('acamari'), fetch_redirect_response=False)

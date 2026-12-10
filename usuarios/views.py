@@ -753,7 +753,7 @@ def alumno_recurso(request, recurso_id):
 
         return render(
             request,
-            "alumno/evaluacion.html",
+            "alumno/evaluacion_libro.html" if recurso.modulo.orden == 1 else "alumno/evaluacion.html",
             contexto
         )
 
