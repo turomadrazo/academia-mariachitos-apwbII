@@ -179,3 +179,5 @@ body.notas-pausadas .notas span{animation-play-state:paused}
 .miniatura-musirama{background:#20c8e9}.miniatura-musirama img{object-fit:cover}
 .recurso-bloqueado .miniatura-recurso img{filter:grayscale(1);opacity:.6}
 .recurso-bloqueado .miniatura-play{display:none}
+
+.miniatura-evaluacion{background:radial-gradient(circle at center,#fff8cf,#ffd36a)}.miniatura-evaluacion img{object-fit:contain;padding:8px}
